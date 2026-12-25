@@ -33,7 +33,7 @@ dialog::backdrop{background:#2E2B3833}
 .corps{padding:18px 20px calc(env(safe-area-inset-bottom) + 40px);display:grid;gap:16px}
 label,.lab{display:block;font-size:14px;color:var(--gris)}label>input,label>select,label>textarea{margin-top:5px;font-size:16px;color:var(--encre)}
 .deux{display:grid;grid-template-columns:1fr 1fr;gap:12px}.deux>*{min-width:0}
-#sugg{border:1px solid var(--trait);border-radius:12px;overflow:hidden}#sugg button{display:block;width:100%;text-align:left;padding:9px 12px;border-bottom:1px solid var(--trait)}#sugg button:last-child{border:0}#sugg small{color:var(--gris)}
+#sugg{max-height:300px;overflow-y:auto;border:1px solid var(--trait);border-radius:12px;overflow:hidden}#sugg button{display:block;width:100%;text-align:left;padding:9px 12px;border-bottom:1px solid var(--trait)}#sugg button:last-child{border:0}#sugg small{color:var(--gris)}
 .pyr{border-radius:16px;overflow:hidden}.pyr label{padding:10px 14px 12px;color:var(--encre);font-weight:600}.pyr input{background:#ffffffb8;border-color:transparent;font-weight:400}
 .t{background:var(--jaune)}.c{background:var(--rose)}.f{background:var(--lilas)}
 .aide{font-size:14px;color:var(--gris)}
@@ -205,7 +205,399 @@ Xerjoff|Erba Pura|Eau de parfum|orange, citron, bergamote|fruits|musc blanc, amb
 Initio|Oud for Greatness|Eau de parfum|safran, muscade, lavande|oud|patchouli, musc
 Nishane|Hacivat|Extrait|ananas, pamplemousse, bergamote|cèdre, patchouli, jasmin|mousse de chêne, bois
 Lattafa|Khamrah|Eau de parfum|cannelle, muscade, bergamote|datte, praline, tubéreuse|vanille, fève tonka, benjoin, myrrhe
-Armaf|Club de Nuit Intense Man|Eau de toilette|citron, ananas, cassis, pomme|bouleau, rose, jasmin|musc, ambre gris, patchouli, vanille`.split('\n').map(l=>{const [marque,nom,conc,tete,coeur,fond]=l.split('|');return{marque,nom,conc,tete,coeur,fond}});
+Armaf|Club de Nuit Intense Man|Eau de toilette|citron, ananas, cassis, pomme|bouleau, rose, jasmin|musc, ambre gris, patchouli, vanille
+Dior|Sauvage Elixir|Parfum|cannelle, muscade, cardamome, pamplemousse|lavande|réglisse, santal, ambre, patchouli
+Dior|Sauvage|Parfum|bergamote, mandarine, élémi|santal|fève tonka, vanille, encens
+Dior|Dior Homme|Eau de toilette|lavande, sauge, bergamote|iris, ambre, cacao|cuir, vétiver, patchouli
+Dior|Dior Homme Cologne|Eau de Cologne|bergamote de Calabre|fleur de pamplemousse|musc blanc
+Dior|Dior Homme Sport|Eau de toilette|citron, bergamote, aldéhydes|élémi, poivre rose|bois ambré, encens
+Dior|Miss Dior Blooming Bouquet|Eau de toilette|mandarine|pivoine, rose, abricot|musc blanc
+Dior|Dune|Eau de toilette|pivoine, bergamote, aldéhydes|giroflée, lys, jasmin|ambre, santal, vanille
+Dior|Pure Poison|Eau de parfum|jasmin, orange, bergamote|fleur d'oranger, gardénia|santal, ambre blanc, cèdre
+Dior|Dolce Vita|Eau de toilette|pêche, rose, cardamome|magnolia, cannelle, héliotrope|santal, cèdre, vanille
+Dior|Diorissimo|Eau de toilette|notes vertes, bergamote|muguet, jasmin, lilas|santal, civette
+Dior|Oud Ispahan|Eau de parfum|labdanum|rose, patchouli|oud, santal
+Dior|Ambre Nuit|Eau de parfum|bergamote, pamplemousse|rose turque, poivre rose|ambre gris, gaïac, cèdre
+Dior|Gris Dior|Eau de parfum|bergamote|rose, jasmin|mousse de chêne, patchouli, cèdre
+Dior|Bois d'Argent|Eau de parfum|iris, cyprès|encens, patchouli|miel, musc, résines
+Dior|Fève Délicieuse|Eau de parfum|bergamote|fève tonka, cannelle|vanille, praline, cacao
+Chanel|N°5|Eau de toilette|aldéhydes, ylang-ylang, néroli|rose, jasmin, iris|santal, vétiver, vanille
+Chanel|N°5 L'Eau|Eau de toilette|citron, mandarine, orange, aldéhydes|rose, jasmin, ylang-ylang|cèdre, musc blanc
+Chanel|N°19|Eau de parfum|galbanum, néroli, bergamote|iris, rose, muguet|vétiver, mousse de chêne, cuir
+Chanel|Bleu de Chanel|Parfum|citron, menthe, bergamote|lavande, géranium, ananas|santal, cèdre, iso e super
+Chanel|Coco Noir|Eau de parfum|pamplemousse, bergamote|rose, jasmin, géranium|patchouli, santal, fève tonka, vanille
+Chanel|Coco Mademoiselle Intense|Eau de parfum|orange, bergamote, citron|rose, jasmin, fruits|patchouli, vanille, fève tonka, labdanum
+Chanel|Chance Eau Fraîche|Eau de toilette|citron, cèdre|jasmin, jacinthe d'eau|teck, vétiver, patchouli, musc blanc
+Chanel|Chance Eau Vive|Eau de toilette|pamplemousse, orange sanguine|jasmin, musc blanc|vétiver, cèdre, iris
+Chanel|Gabrielle|Eau de parfum|mandarine, pamplemousse, cassis|tubéreuse, ylang-ylang, jasmin, fleur d'oranger|santal, musc
+Chanel|Allure|Eau de parfum|mandarine, bergamote, pêche|jasmin, rose, magnolia|vanille, vétiver, santal
+Chanel|Allure Homme|Eau de toilette|citron, mandarine, gingembre|poivre, cèdre, vétiver|fève tonka, vanille, benjoin
+Chanel|Allure Homme Édition Blanche|Eau de parfum|citron, bergamote|poivre rose, santal|vanille, fève tonka, cèdre
+Chanel|Allure Homme Sport Eau Extrême|Eau de parfum|menthe, mandarine, cyprès|sauge, poivre|fève tonka, santal, musc blanc
+Chanel|Platinum Égoïste|Eau de toilette|lavande, romarin, petitgrain|géranium, sauge sclarée, galbanum|vétiver, cèdre, santal, mousse de chêne
+Chanel|Pour Monsieur|Eau de toilette|citron, néroli, petitgrain|cardamome, coriandre, basilic|mousse de chêne, vétiver, cèdre
+Chanel|Sycomore|Eau de parfum|cyprès, poivre rose|vétiver, genévrier|santal, tabac, fumée
+Chanel|Coromandel|Eau de parfum|orange amère, néroli|iris, patchouli, rose|chocolat blanc, benjoin, encens
+Chanel|Cristalle|Eau de toilette|citron, bergamote, basilic|jasmin, chèvrefeuille, jacinthe|mousse de chêne, vétiver
+Guerlain|Samsara|Eau de parfum|ylang-ylang, bergamote, pêche|jasmin, narcisse, iris|santal, fève tonka, vanille
+Guerlain|Insolence|Eau de toilette|framboise, bergamote, fruits rouges|violette, rose|iris, fève tonka, musc
+Guerlain|Jicky|Eau de parfum|lavande, bergamote, romarin|jasmin, rose, iris|vanille, fève tonka, civette
+Guerlain|Vol de Nuit|Eau de parfum|orange, bergamote, galbanum|jonquille, jasmin, iris|vanille, santal, mousse de chêne
+Guerlain|Spiritueuse Double Vanille|Eau de parfum|poivre rose, bergamote|rhum, rose, jasmin|vanille, benjoin, cèdre
+Guerlain|Tonka Impériale|Eau de parfum|amande, romarin|fève tonka, miel, tabac|vanille, encens, cèdre
+Guerlain|Cuir Béluga|Eau de parfum|mandarine, aldéhydes|immortelle, patchouli|cuir, vanille, héliotrope
+Guerlain|Santal Royal|Eau de parfum|néroli, jasmin|cannelle, rose, pêche|santal, oud, cuir, ambre
+Guerlain|Aqua Allegoria Mandarine Basilic|Eau de toilette|mandarine, orange, thé vert|basilic, pivoine, camomille|santal, ambre
+Guerlain|Aqua Allegoria Pamplelune|Eau de toilette|pamplemousse, bergamote|cassis, néroli|patchouli, vanille
+Guerlain|Héritage|Eau de toilette|lavande, bergamote, citron|poivre, coriandre, rose|patchouli, santal, vétiver, fève tonka
+Guerlain|L'Instant de Guerlain pour Homme|Eau de toilette|anis étoilé, bergamote, citron|thé, jasmin, patchouli|cacao, santal, hibiscus
+Guerlain|L'Homme Idéal|Eau de toilette|agrumes, romarin, fleur d'oranger|amande, fève tonka|vétiver, cèdre, cuir
+Guerlain|Angélique Noire|Eau de parfum|angélique, poivre rose, poire|jasmin, carvi|vanille, cèdre
+Yves Saint Laurent|Libre Intense|Eau de parfum|lavande, mandarine, bergamote|fleur d'oranger, jasmin, orchidée|vanille, fève tonka, vétiver
+Yves Saint Laurent|Black Opium Le Parfum|Parfum|mandarine, poire|jasmin, fleur d'oranger|vanille, café
+Yves Saint Laurent|L'Homme|Eau de toilette|gingembre, bergamote, citron|feuille de violette, poivre blanc, basilic|cèdre, fève tonka, vétiver
+Yves Saint Laurent|L'Homme Le Parfum|Parfum|cardamome, bergamote|lavande, sauge|vétiver, cèdre, patchouli
+Yves Saint Laurent|La Nuit de L'Homme Bleu Électrique|Eau de toilette|cardamome, gingembre, bergamote|géranium, lavande|cèdre, vétiver
+Yves Saint Laurent|Y|Eau de toilette|bergamote, gingembre, aldéhydes|sauge, géranium, feuille de violette|encens, sapin, ambre
+Yves Saint Laurent|Y Le Parfum|Parfum|pomme, pamplemousse, gingembre|sauge, lavande, géranium|cèdre, fève tonka, patchouli
+Yves Saint Laurent|Paris|Eau de parfum|mimosa, géranium, bergamote|rose, violette, iris|santal, musc, héliotrope
+Yves Saint Laurent|Rive Gauche|Eau de toilette|aldéhydes, bergamote, notes vertes|rose, iris, jasmin|vétiver, santal, mousse de chêne
+Yves Saint Laurent|Manifesto|Eau de parfum|cassis, bergamote, notes vertes|jasmin, muguet|vanille, fève tonka, santal
+Yves Saint Laurent|Cinéma|Eau de parfum|clémentine, amande, cyclamen|jasmin, pivoine, amaryllis|vanille, ambre, benjoin
+Yves Saint Laurent|Body Kouros|Eau de toilette|encens, eucalyptus|sauge sclarée, bois de Chine|benjoin, camphrier
+Yves Saint Laurent|Tuxedo|Eau de parfum|feuille de violette, coriandre, bergamote|rose, muguet, poivre noir|patchouli, vanille bourbon, ambre gris
+Yves Saint Laurent|M7|Eau de toilette|bergamote, mandarine, romarin|oud, vétiver|ambre, musc, mandragore
+Hermès|Terre d'Hermès|Parfum|orange, pamplemousse|silex, notes minérales|cèdre, benjoin, mousse de chêne
+Hermès|Terre d'Hermès Eau Intense Vétiver|Eau de parfum|bergamote, pamplemousse, citron|poivre du Sichuan, pélargonium|vétiver, patchouli, ambre
+Hermès|Eau des Merveilles|Eau de toilette|orange, citron, élémi|poivre rose, violette, ambre|ambre gris, cèdre, vétiver
+Hermès|Kelly Calèche|Eau de toilette|narcisse, muguet, pamplemousse|tubéreuse, mimosa, rose|cuir, iris, benjoin
+Hermès|24 Faubourg|Eau de parfum|fleur d'oranger, pêche, bergamote|jasmin, gardénia, iris|ambre, santal, vanille
+Hermès|Jour d'Hermès|Eau de parfum|pamplemousse, citron|gardénia, pois de senteur, fleurs blanches|musc, bois
+Hermès|Un Jardin en Méditerranée|Eau de toilette|mandarine, bergamote, citron|fleur d'oranger, laurier-rose|feuille de figuier, cyprès, musc
+Hermès|Un Jardin sur le Toit|Eau de toilette|pomme, poire|rose, herbe verte, basilic|magnolia, mousse
+Hermès|Bel Ami|Eau de toilette|citron, sauge, cardamome|iris, patchouli, basilic|cuir, vétiver, styrax
+Hermès|Voyage d'Hermès|Eau de toilette|cardamome, citron, épices|thé, fleurs|cèdre, musc
+Hermès|Eau d'Orange Verte|Eau de Cologne|orange, mandarine, citron, menthe|fleur d'oranger, muguet|patchouli, mousse de chêne
+Hermès|Barénia|Eau de parfum|bergamote|lys papillon, baie miracle|chêne, patchouli
+Lancôme|La Nuit Trésor|Eau de parfum|framboise, poire, bergamote|rose noire, orchidée vanille|praline, patchouli, encens
+Lancôme|Ô de Lancôme|Eau de toilette|bergamote, citron, mandarine|chèvrefeuille, basilic, jasmin|mousse de chêne, vétiver
+Lancôme|Miracle|Eau de parfum|litchi, freesia|gingembre, poivre, magnolia|musc, jasmin, ambre
+Lancôme|Poême|Eau de parfum|pavot bleu, datura, narcisse|mimosa, vanille, freesia|ambre, fève tonka, musc
+Lancôme|La Vie est Belle L'Éclat|Eau de parfum|bergamote, mandarine|fleur d'oranger, jasmin|vanille, santal
+Mugler|Alien Goddess|Eau de parfum|bergamote, coco|jasmin, héliotrope|vanille bourbon, bois de cachemire
+Mugler|Angel Nova|Eau de parfum|framboise, litchi|rose|benjoin, bois d'akigala
+Mugler|Angel Muse|Eau de parfum|pamplemousse, poivre rose|noisette, crème|vétiver, patchouli
+Mugler|Alien Man|Eau de toilette|aneth, anis|cuir, osmanthus|ambre blanc, bois de cachemire
+Mugler|Womanity|Eau de parfum|figue|caviar|bois de figuier
+Mugler|Cologne|Eau de Cologne|bergamote, petitgrain, néroli|fleur d'oranger, notes vertes|musc blanc
+Mugler|A*Men Pure Malt|Eau de toilette|whisky, tourbe|bois, café|vanille, caramel, patchouli
+Mugler|A*Men Pure Havane|Eau de toilette|tabac, miel|cacao, vanille|labdanum, patchouli, styrax
+Jean Paul Gaultier|Le Beau|Eau de toilette|bergamote|noix de coco|fève tonka
+Jean Paul Gaultier|Le Beau Le Parfum|Eau de parfum|ananas, iris, cyprès, gingembre|noix de coco, bois|fève tonka, santal, ambre
+Jean Paul Gaultier|Le Male Elixir|Parfum|lavande, menthe|vanille, benjoin|miel, fève tonka, tabac
+Jean Paul Gaultier|Scandal pour Homme|Eau de toilette|sauge sclarée, mandarine|caramel, fève tonka|vétiver
+Jean Paul Gaultier|La Belle|Eau de parfum|poire, bergamote|fleurs, vanille|vanille, fève tonka, vétiver
+Jean Paul Gaultier|Gaultier Divine|Eau de parfum|fruits rouges, bergamote|lys, notes marines, jasmin|meringue, musc, patchouli
+Jean Paul Gaultier|Gaultier²|Eau de parfum|ambre|vanille|musc
+Paco Rabanne|1 Million Elixir|Parfum|davana, pomme|rose, osmanthus, cèdre|vanille, fève tonka, patchouli
+Paco Rabanne|1 Million|Parfum|sel, cuir solaire|tubéreuse, monoï|cachemeran, ambre, résine de pin
+Paco Rabanne|1 Million Lucky|Eau de toilette|prune, ozone, pamplemousse|noisette, miel, cèdre|patchouli, vétiver, mousse de chêne
+Paco Rabanne|Invictus Victory|Eau de parfum|citron, poivre rose|lavande, encens|vanille, fève tonka, ambre
+Paco Rabanne|Black XS|Eau de toilette|citron, sauge, kalamanzi|praline, cannelle, cardamome|patchouli, ébène, ambre noir
+Paco Rabanne|XS|Eau de toilette|menthe, citron, genièvre|coriandre, sauge, géranium|santal, mousse de chêne, musc
+Paco Rabanne|Fame|Eau de parfum|mangue, bergamote|jasmin, encens|vanille, santal, musc
+Paco Rabanne|Pour Homme|Eau de toilette|romarin, sauge sclarée, bois de rose|lavande, géranium, fève tonka|miel, mousse de chêne, ambre
+Giorgio Armani|Acqua di Giò|Eau de parfum|notes marines, mandarine verte|sauge sclarée, lavande, géranium|vétiver, patchouli, notes minérales
+Giorgio Armani|Acqua di Giò Profondo|Eau de parfum|notes marines, bergamote, mandarine verte|romarin, lavande, cyprès|patchouli, musc, ambre
+Giorgio Armani|Acqua di Gioia|Eau de parfum|menthe, citron|jasmin d'eau, pivoine, poivre rose|cèdre, sucre roux, labdanum
+Giorgio Armani|Armani Code|Parfum|bergamote|iris, sauge sclarée|fève tonka, cèdre
+Giorgio Armani|Armani Code Profumo|Eau de parfum|pomme verte, cardamome, mandarine|fleur d'oranger, lavande, muscade|fève tonka, ambre, cuir
+Giorgio Armani|Stronger With You Intensely|Eau de parfum|poivre rose, genièvre, violette|caramel, cannelle, lavande|vanille, fève tonka, ambre
+Giorgio Armani|Armani Code pour Femme|Eau de parfum|orange sanguine, gingembre|fleur d'oranger, jasmin sambac|miel, vanille
+Giorgio Armani|Sì Passione|Eau de parfum|cassis, poire, poivre rose|rose, jasmin, héliotrope|vanille, cèdre
+Giorgio Armani Privé|Rose d'Arabie|Eau de parfum|safran|rose de Damas|oud, patchouli, ambre, vanille
+Givenchy|Gentleman Réserve Privée|Eau de parfum|bergamote|iris, châtaigne|whisky, bois, benjoin
+Givenchy|Pi|Eau de toilette|mandarine, basilic, romarin|anis, néroli, muguet|vanille, amande, fève tonka, benjoin
+Givenchy|Very Irrésistible|Eau de toilette|anis étoilé, verveine|rose, pivoine, magnolia|vanille, patchouli
+Givenchy|Ange ou Démon|Eau de parfum|mandarine, safran, thym|lys, ylang-ylang, orchidée|vanille, fève tonka, bois de chêne
+Givenchy|Amarige|Eau de toilette|pêche, prune, fleur d'oranger|mimosa, gardénia, tubéreuse|santal, vanille, ambre
+Givenchy|Organza|Eau de parfum|gardénia, bergamote, muscade|tubéreuse, chèvrefeuille, jasmin|vanille, ambre, gaïac
+Givenchy|Irresistible|Eau de parfum|poire, ambrette|rose, iris|cèdre, musc
+Azzaro|Pour Homme|Eau de toilette|lavande, anis, citron|cardamome, vétiver, santal|cuir, mousse de chêne, fève tonka
+Azzaro|Wanted by Night|Eau de parfum|cannelle, mandarine, lavande|cèdre rouge, cumin, encens|tabac, vanille, cuir
+Azzaro|The Most Wanted|Parfum|gingembre|bois|vanille
+Dolce & Gabbana|Pour Homme|Eau de toilette|citron, bergamote, néroli|lavande, sauge, poivre|tabac, fève tonka, cèdre
+Dolce & Gabbana|The One|Eau de parfum|mandarine, pêche, litchi, bergamote|lys, jasmin, muguet|vanille, ambre, vétiver
+Dolce & Gabbana|Light Blue pour Homme|Eau de toilette|pamplemousse, mandarine, genièvre|romarin, poivre, bois de rose|encens, musc, mousse de chêne
+Dolce & Gabbana|K|Eau de toilette|orange sanguine, citron, genièvre|piment, lavande, sauge sclarée|cèdre, vétiver, patchouli
+Dolce & Gabbana|Devotion|Eau de parfum|citron confit|fleur d'oranger|vanille, panettone
+Dolce & Gabbana|L'Impératrice|Eau de toilette|pastèque, kiwi, rhubarbe|cyclamen, jasmin|musc, santal, citronnier
+Versace|Eros|Eau de parfum|menthe, citron, pomme, mandarine|ambroxan, géranium, sauge|vanille, cèdre, santal, patchouli
+Versace|Eros Flame|Eau de parfum|mandarine, citron, poivre noir, romarin|géranium, rose, poivre|vanille, fève tonka, santal, cèdre
+Versace|Crystal Noir|Eau de toilette|poivre, gingembre, cardamome|gardénia, coco, fleur d'oranger|santal, ambre, musc
+Versace|Pour Homme|Eau de toilette|citron, bergamote, néroli|jacinthe, sauge, cèdre|fève tonka, musc, ambre
+Versace|The Dreamer|Eau de toilette|lavande, sauge, estragon|fleur de tabac, lin, géranium|fève tonka, ambre, cèdre
+Versace|Dylan Purple|Eau de parfum|orange amère, bergamote, poire|freesia, mahonia|bois ambré, musc, cèdre
+Viktor & Rolf|Spicebomb|Eau de toilette|bergamote, pamplemousse, poivre rose|cannelle, safran, piment|tabac, cuir, vétiver
+Viktor & Rolf|Spicebomb Infrared|Eau de toilette|piment, poivre rose|cannelle, fruits rouges|tabac, benjoin
+Viktor & Rolf|Bonbon|Eau de parfum|mandarine, pêche, orange|caramel, jasmin, fleur d'oranger|gaïac, santal, ambre
+Viktor & Rolf|Good Fortune|Eau de parfum|fenouil, gentiane|jasmin|vanille bourbon
+Prada|Candy|Eau de parfum|caramel|musc blanc|benjoin, vanille
+Prada|Infusion d'Iris|Eau de parfum|mandarine, fleur d'oranger, néroli|iris, lentisque|encens, cèdre, vétiver, benjoin
+Prada|L'Homme Intense|Eau de parfum|iris|ambre, patchouli|fève tonka, santal, cuir
+Prada|Luna Rossa Black|Eau de parfum|bergamote, angélique|patchouli, coumarine|bois ambré, musc
+Prada|Luna Rossa Ocean|Eau de toilette|bergamote, pamplemousse, poivre rose|iris, lavande, safran, sauge|vétiver, patchouli, musc
+Prada|Amber pour Homme|Eau de toilette|bergamote, mandarine, néroli, cardamome|géranium, vétiver, myrrhe|labdanum, savon, patchouli, vanille
+Prada|La Femme|Eau de parfum|frangipanier|ylang-ylang, tubéreuse, iris|vanille, cire d'abeille, vétiver
+Valentino|Uomo|Eau de toilette|bergamote, myrte|café grillé, chocolat gianduja|cuir, cèdre
+Valentino|Uomo Intense|Eau de parfum|mandarine, sauge sclarée|iris, fève tonka|vanille, cuir
+Valentino|Uomo Born in Roma Intense|Eau de parfum|vanille|lavande|vétiver
+Valentino|Donna|Eau de parfum|bergamote|iris, rose bulgare|cuir, patchouli, vanille
+Valentino|Voce Viva|Eau de parfum|bergamote, mandarine, gingembre|fleur d'oranger, gardénia|mousse cristal, vanille, santal
+Burberry|Hero|Eau de toilette|bergamote|genièvre, poivre noir|cèdre
+Burberry|London for Men|Eau de toilette|bergamote, lavande, cannelle|mimosa, cuir, porto|tabac, gaïac, opoponax
+Burberry|Brit|Eau de toilette|poire, citron vert, amande|amande confite, pivoine|vanille, fève tonka, ambre
+Burberry|Touch for Men|Eau de toilette|feuille de violette, mandarine, armoise|muscade, poivre blanc, cèdre|vétiver, fève tonka, musc blanc
+Carolina Herrera|212 VIP Men|Eau de toilette|citron vert, caviar, gingembre|vodka, menthe glacée|bois de roi, ambre, fève tonka
+Carolina Herrera|212 VIP|Eau de parfum|fruit de la passion, rhum|gardénia, musc|vanille, fève tonka
+Carolina Herrera|212 Men|Eau de toilette|notes vertes, pamplemousse, bergamote|gingembre, violette, gardénia|musc, santal, encens
+Carolina Herrera|CH Men|Eau de toilette|herbe, bergamote, pamplemousse|safran, muscade, jasmin|cuir, vanille, bois de cachemire
+Carolina Herrera|Very Good Girl|Eau de parfum|groseille, litchi|rose|vanille, vétiver
+Chloé|Nomade|Eau de parfum|mirabelle, bergamote|freesia, pêche, rose|mousse de chêne, musc blanc, patchouli
+Chloé|Love Story|Eau de parfum|néroli, poire, bergamote|fleur d'oranger, jasmin de Madagascar|cèdre, musc
+Narciso Rodriguez|For Her|Eau de parfum|rose, pêche|musc, ambre|patchouli, santal
+Narciso Rodriguez|For Him|Eau de toilette|feuille de violette|musc|patchouli, ambre
+Narciso Rodriguez|Narciso Poudrée|Eau de parfum|jasmin, rose|musc poudré|vétiver, cèdre, coumarine, patchouli
+Narciso Rodriguez|For Him Bleu Noir|Eau de toilette|cardamome, muscade|musc, cèdre bleu|ébène, vétiver
+Issey Miyake|L'Eau d'Issey|Eau de toilette|lotus, freesia, melon, rose|pivoine, lys, œillet|cèdre, santal, musc, osmanthus
+Issey Miyake|Nuit d'Issey|Eau de toilette|bergamote, pamplemousse|cuir, vétiver, poivre noir|patchouli, encens, ébène, fève tonka
+Issey Miyake|L'Eau d'Issey pour Homme Intense|Eau de toilette|yuzu, orange, mandarine|cardamome, safran, cannelle, lotus bleu|encens, ambre, papyrus, benjoin
+Davidoff|Zino|Eau de toilette|lavande, sauge sclarée, bergamote|géranium, rose, jasmin|patchouli, santal, vanille
+Calvin Klein|CK Be|Eau de toilette|lavande, menthe, bergamote, genièvre|magnolia, freesia, pêche|musc, santal, ambre
+Calvin Klein|Eternity|Eau de parfum|freesia, mandarine, sauge|lys, muguet, narcisse, violette|santal, musc, ambre
+Calvin Klein|Eternity for Men|Eau de toilette|lavande, mandarine, citron|géranium, basilic, sauge, genièvre|santal, vétiver, ambre
+Calvin Klein|Euphoria|Eau de parfum|grenade, kaki, notes vertes|orchidée noire, lotus|ambre, violette, acajou, musc
+Calvin Klein|Obsession for Men|Eau de toilette|mandarine, bergamote, cannelle, lavande|myrrhe, muscade, sauge|ambre, vanille, santal, patchouli
+Calvin Klein|Obsession|Eau de parfum|mandarine, vanille, pêche, bergamote|coriandre, santal, fleur d'oranger|ambre, encens, civette
+Hugo Boss|Boss Bottled|Eau de toilette|pomme, prune, citron, bergamote|cannelle, géranium, girofle|vanille, santal, cèdre, vétiver
+Hugo Boss|Hugo Man|Eau de toilette|pomme verte, menthe, basilic, lavande|géranium, sauge, œillet|sapin, cèdre, patchouli
+Hugo Boss|The Scent|Eau de toilette|gingembre, mandarine, bergamote|maninka, lavande|cuir, bois
+Hugo Boss|Boss Bottled Night|Eau de toilette|lavande, bouleau|violette africaine, jasmin|musc, bois de louro
+Montblanc|Legend Spirit|Eau de toilette|poivre rose, pamplemousse, bergamote|lavande, cardamome, notes aquatiques|musc blanc, mousse de chêne, cèdre
+Montblanc|Individuel|Eau de toilette|lavande, ananas, genièvre, cardamome|violette, fleur d'oranger, cannelle|framboise, vanille, chocolat, santal
+Cacharel|Loulou|Eau de parfum|anis, prune, cassis, violette|tiaré, jasmin, ylang-ylang|vanille, fève tonka, encens
+Cacharel|Noa|Eau de toilette|pivoine, freesia, pêche|muguet, jasmin, ylang-ylang|musc blanc, café, coriandre
+Cacharel|Amor Amor|Eau de toilette|cassis, orange sanguine, mandarine|mélati, rose, abricot|vanille, musc, fève tonka
+Cacharel|Pour L'Homme|Eau de toilette|muscade, lavande, bergamote|œillet, géranium, ylang-ylang|vétiver, cèdre, sapin
+Kenzo|L'Eau Kenzo pour Homme|Eau de toilette|yuzu, menthe, citron|lotus, poivre vert, sauge|musc blanc, cèdre, patchouli
+Kenzo|Kenzo Homme|Eau de toilette|notes marines, bergamote, bois de rose|muscade, géranium, girofle|vétiver, santal, cèdre
+Kenzo|L'Eau par Kenzo|Eau de toilette|roseau, menthe, mandarine, lilas|nénuphar, pêche blanche, rose|vanille, musc blanc, cèdre
+Kenzo|Jungle L'Éléphant|Eau de parfum|mandarine, cardamome, cumin, girofle|ylang-ylang, réglisse, mangue|vanille, patchouli, ambre
+Kenzo|Kenzo World|Eau de parfum|poire, fruits rouges|pivoine, jasmin|ambroxan
+Cartier|La Panthère|Eau de parfum|rhubarbe, fraise, abricot|gardénia|musc, mousse de chêne, patchouli
+Cartier|Pasha|Eau de toilette|menthe, lavande, anis, mandarine|bois de rose, coriandre|santal, patchouli, mousse de chêne
+Cartier|Must de Cartier|Eau de toilette|galbanum, néroli, ananas|narcisse, jasmin, ylang-ylang|vanille, ambre, vétiver
+Cartier|L'Envol|Eau de parfum|miel|gaïac|musc, patchouli
+Cartier|Baiser Volé|Eau de parfum|feuille de lys|fleur de lys|pistil de lys
+Van Cleef & Arpels|First|Eau de toilette|aldéhydes, mandarine, cassis|jasmin, narcisse, rose|ambre, santal, vanille
+Van Cleef & Arpels|Midnight in Paris|Eau de toilette|bergamote, citron, romarin|cuir, thé noir, muguet|fève tonka, benjoin, encens
+Van Cleef & Arpels|Santal Blanc|Eau de parfum|feuille de figuier|violette, rose|santal, fève tonka, musc
+Bulgari|Man in Black|Eau de parfum|rhum, épices|iris, tubéreuse, cuir|fève tonka, benjoin, gaïac
+Bulgari|Aqva pour Homme|Eau de toilette|mandarine, orange, petitgrain|algue posidonie, lavande|cèdre, patchouli, ambre
+Bulgari|Pour Homme|Eau de toilette|thé darjeeling, bergamote, cassis|poivre, cardamome, gaïac|musc, ambre, santal
+Bulgari|Omnia Crystalline|Eau de toilette|bambou, nashi|lotus|balsa, musc
+Bulgari|Black|Eau de toilette|thé noir, bergamote|jasmin, santal, cèdre|caoutchouc, cuir, vanille, ambre
+Gucci|Guilty|Eau de parfum|mandarine, poivre rose, bergamote|lilas, géranium, rose|patchouli, ambre, vanille
+Gucci|Guilty pour Homme|Eau de toilette|citron, lavande|fleur d'oranger, néroli|cèdre, patchouli
+Gucci|Bloom|Eau de parfum|quisqualis|jasmin, tubéreuse|iris, bois
+Gucci|Flora Gorgeous Gardenia|Eau de parfum|poire, fruits rouges|gardénia, jasmin|sucre roux, patchouli
+Gucci|Rush|Eau de parfum|gardénia, freesia|rose, jasmin, coriandre|patchouli, vanille, vétiver
+Gucci|Mémoire d'une Odeur|Eau de parfum|camomille, amande amère|jasmin, musc|santal, cèdre, vanille
+Bottega Veneta|Bottega Veneta|Eau de parfum|bergamote, poivre rose|jasmin sambac|cuir, patchouli, mousse de chêne
+Bottega Veneta|Pour Homme|Eau de toilette|bergamote, genièvre, pin|piment, sauge sclarée|cuir, labdanum, patchouli
+Rochas|Eau de Rochas|Eau de toilette|citron vert, mandarine, bergamote, verveine|jasmin, narcisse, coriandre|patchouli, mousse de chêne, ambre
+Rochas|Femme|Eau de toilette|pêche, prune, abricot, cannelle|rose, jasmin, ylang-ylang|mousse de chêne, cuir, ambre
+Nina Ricci|L'Air du Temps|Eau de toilette|œillet, bergamote, néroli|gardénia, rose, jasmin|iris, santal, mousse de chêne
+Nina Ricci|Nina|Eau de toilette|citron, citron vert|pomme d'amour, praline, pivoine|cèdre blanc, musc, vanille
+Lanvin|Éclat d'Arpège|Eau de parfum|lilas vert, feuille de citronnier|glycine, thé vert, fleur de pêcher|cèdre, musc, ambre
+Lanvin|Arpège|Eau de parfum|aldéhydes, bergamote, pêche|rose, jasmin, iris, ylang-ylang|santal, vétiver, vanille
+Elie Saab|Le Parfum|Eau de parfum|fleur d'oranger|jasmin, gardénia|miel de rose, patchouli, cèdre
+Lolita Lempicka|Lolita Lempicka|Eau de parfum|anis étoilé, violette, lierre|réglisse, iris, amarena|fève tonka, vanille, praline, vétiver
+Lolita Lempicka|Au Masculin|Eau de toilette|anis, lierre, basilic|violette, rhum, réglisse|praline, vanille, cèdre
+Marc Jacobs|Daisy|Eau de toilette|fraise des bois, violette, pamplemousse|gardénia, jasmin|musc, vanille, bois blancs
+Marc Jacobs|Perfect|Eau de parfum|rhubarbe, narcisse|lait d'amande|cèdre, cachemeran
+Ariana Grande|Cloud|Eau de parfum|lavande, poire, bergamote|chantilly, praline, coco, orchidée vanille|musc, bois
+Britney Spears|Fantasy|Eau de parfum|kiwi, litchi, coing|cupcake, chocolat blanc, jasmin, orchidée|musc, iris, bois
+Kayali|Vanilla 28|Eau de parfum|orchidée vanille|jasmin, sucre roux|fève tonka, ambre, musc, patchouli
+Sol de Janeiro|Cheirosa 62|Eau de parfum|pistache, amande|héliotrope, jasmin|vanille, caramel salé, santal
+Zadig & Voltaire|This is Her|Eau de parfum|poivre rose, jasmin|châtaigne, vanille|santal, bois de cachemire
+Zadig & Voltaire|This is Him|Eau de toilette|pamplemousse, poivre noir|encens|vanille, santal
+Diesel|Only The Brave|Eau de toilette|citron, mandarine|violette, coriandre, cèdre|cuir, ambre, benjoin, labdanum
+Diesel|Fuel for Life|Eau de toilette|anis, pamplemousse|framboise, lavande|bois secs, héliotrope
+Abercrombie & Fitch|Fierce|Eau de Cologne|citron, orange, cardamome, sapin|jasmin, romarin, rose|vétiver, musc, mousse de chêne
+Bentley|For Men Intense|Eau de parfum|poivre noir, laurier, bergamote|rhum, encens, cannelle, sauge|cuir, benjoin, patchouli, labdanum
+Lalique|Encre Noire|Eau de toilette|cyprès|vétiver|bois de cachemire, musc
+Lacoste|L.12.12 Blanc|Eau de toilette|pamplemousse, cardamome, romarin|tubéreuse, ylang-ylang|cèdre, cuir, vétiver
+Dunhill|Icon|Eau de parfum|bergamote, néroli, petitgrain|poivre noir, cardamome, lavande|oud, vétiver, cuir
+Loewe|Solo Loewe|Eau de toilette|citron, mandarine, lavande, goyave|cannelle, thym, pétale de rose|cèdre, santal, ambre, musc
+Loewe|001 Man|Eau de parfum|cardamome, bergamote, poivre|cyprès, carotte, violette|santal, patchouli, cèdre, musc
+Loewe|7|Eau de toilette|pomme, poivre|rose, encens, muguet|cèdre, musc, néroli
+Tom Ford|Noir Extreme|Eau de parfum|mandarine, cardamome, safran, muscade|kulfi, rose, fleur d'oranger, jasmin|vanille, ambre, santal
+Tom Ford|Tuscan Leather|Eau de parfum|framboise, safran, thym|oliban, jasmin|cuir, daim, bois ambré
+Tom Ford|Bitter Peach|Eau de parfum|pêche de vigne, orange sanguine, cardamome|davana, rhum, cognac, jasmin|patchouli, santal, benjoin, vanille
+Tom Ford|Soleil Blanc|Eau de parfum|pistache, bergamote, cardamome, poivre rose|ylang-ylang, tubéreuse, jasmin|noix de coco, ambre, fève tonka
+Tom Ford|Fucking Fabulous|Eau de parfum|lavande, sauge sclarée|cuir, amande amère, vanille|fève tonka, cachemeran, ambre
+Tom Ford|Grey Vetiver|Eau de parfum|pamplemousse, fleur d'oranger, sauge|muscade, iris, piment|vétiver, bois ambré, mousse de chêne
+Tom Ford|Tobacco Oud|Eau de parfum|whisky|cannelle, coriandre, épices|tabac, oud, encens, santal, vanille
+Tom Ford|Vanille Fatale|Eau de parfum|safran, coriandre, myrrhe, oliban|café, orge grillée, narcisse, frangipanier|vanille, daim, acajou
+Tom Ford|Rose Prick|Eau de parfum|poivre du Sichuan, curcuma|rose de mai, rose turque, rose bulgare|patchouli, fève tonka
+Tom Ford|White Suede|Eau de parfum|thym, thé, mandarine|rose, safran, muguet, oliban|daim, musc blanc, santal, ambre
+Creed|Aventus Cologne|Eau de parfum|mandarine, gingembre, poivre rose|patchouli, vétiver, santal|musc, bouleau, styrax, fève tonka
+Creed|Aventus for Her|Eau de parfum|pomme verte, violette, bergamote, patchouli|rose, styrax, santal|pêche, cassis, ylang-ylang, ambre
+Creed|Viking|Eau de parfum|bergamote, citron, poivre rose|menthe, rose, piment|santal, vétiver, patchouli, lavande
+Creed|Royal Oud|Eau de parfum|poivre rose, citron, bergamote|cèdre, galbanum, angélique|oud, santal, musc
+Creed|Virgin Island Water|Eau de parfum|noix de coco, citron vert, mandarine|hibiscus, gingembre, ylang-ylang, jasmin|rhum blanc, sucre de canne, musc
+Creed|Millésime Impérial|Eau de parfum|fruits, sel marin|citron, bergamote, iris|musc, bois, notes marines
+Creed|Original Santal|Eau de parfum|cannelle, coriandre, genièvre|gingembre, lavande, romarin|santal, fève tonka, vanille
+Maison Francis Kurkdjian|Baccarat Rouge 540|Extrait|safran, amande amère|jasmin, cèdre|ambre gris, musc, bois
+Maison Francis Kurkdjian|Gentle Fluidity Gold|Eau de parfum|genièvre, muscade|coriandre, musc|vanille, bois ambré
+Maison Francis Kurkdjian|Gentle Fluidity Silver|Eau de parfum|genièvre, muscade|coriandre, bois ambré|musc, vanille
+Maison Francis Kurkdjian|Aqua Universalis|Eau de toilette|bergamote, citron|muguet, seringa|musc, bois blonds
+Maison Francis Kurkdjian|Oud Satin Mood|Eau de parfum|violette|rose bulgare, rose turque|oud, vanille, benjoin, ambre
+Maison Francis Kurkdjian|À la Rose|Eau de parfum|bergamote, orange|rose de mai, rose de Damas, magnolia|cèdre, musc
+Maison Francis Kurkdjian|L'Homme À la Rose|Eau de parfum|pamplemousse|rose, sauge sclarée|labdanum, bois ambré
+Parfums de Marly|Althaïr|Eau de parfum|fleur d'oranger, cannelle, cardamome|vanille bourbon, élémi|praline, gaïac, musc, fève tonka
+Parfums de Marly|Pegasus|Eau de parfum|héliotrope, cumin, bergamote|amande amère, lavande, jasmin|vanille, santal, ambre
+Parfums de Marly|Sedley|Eau de parfum|menthe, citron, bergamote, pamplemousse|lavande, géranium, romarin|santal, cèdre, vétiver, encens
+Parfums de Marly|Percival|Eau de parfum|lavande, bergamote, mandarine|violette, géranium, cannelle|ambroxan, musc, bois
+Parfums de Marly|Greenley|Eau de parfum|pomme verte, bergamote, mandarine|cachemeran, cèdre, petitgrain|mousse de chêne, musc, bois ambré
+Parfums de Marly|Valaya|Eau de parfum|pêche blanche, bergamote, aldéhydes|fleur d'oranger, muguet|musc, vanille, vétiver, ambroxan
+Parfums de Marly|Cassili|Eau de parfum|groseille, rose|prune, frangipanier, mimosa|vanille, santal, fève tonka
+Parfums de Marly|Oriana|Eau de parfum|mandarine, pamplemousse, bergamote|framboise, cassis, fleur d'oranger|chantilly, guimauve, musc
+Le Labo|Rose 31|Eau de parfum|rose, cumin|cèdre, encens|gaïac, vétiver, oud, musc
+Le Labo|Bergamote 22|Eau de parfum|bergamote, petitgrain, pamplemousse|fleur d'oranger, muscade|vétiver, ambre, musc, cèdre
+Le Labo|Thé Noir 29|Eau de parfum|figue, bergamote, laurier|cèdre, vétiver, musc|thé noir, tabac, foin
+Le Labo|Thé Matcha 26|Eau de parfum|orange amère|matcha, figue|vétiver, cèdre
+Byredo|Blanche|Eau de parfum|rose blanche, poivre rose, aldéhydes|violette, néroli, pivoine|musc, santal, bois blonds
+Byredo|Bibliothèque|Eau de parfum|pêche, prune|pivoine, violette|cuir, patchouli, vanille
+Byredo|Black Saffron|Eau de parfum|safran, genièvre, pomelo|cuir, violette noire, rose|framboise, vétiver, bois blonds
+Byredo|Rose of No Man's Land|Eau de parfum|poivre rose, rose turque|framboise, rose|papyrus, ambre blanc
+Byredo|Super Cedar|Eau de parfum|rose|cèdre de Virginie|vétiver, musc
+Byredo|Slow Dance|Eau de parfum|opoponax, cognac|géranium, violette, labdanum|vanille, patchouli, encens
+Diptyque|Eau Duelle|Eau de parfum|poivre rose, cardamome|encens, cyprès, safran|vanille bourbon, ambre gris
+Diptyque|L'Ombre dans l'Eau|Eau de toilette|feuille de cassis|rose|ambre, musc
+Diptyque|Orphéon|Eau de parfum|genièvre|jasmin, notes poudrées|cèdre, fève tonka
+Diptyque|Fleur de Peau|Eau de parfum|poivre rose, aldéhydes|iris, rose|musc, ambrette, ambre gris
+Diptyque|Eau Rose|Eau de toilette|cassis, bergamote, litchi|rose de Damas, rose centifolia|musc blanc, cèdre, miel
+Diptyque|Eau des Sens|Eau de toilette|fleur d'oranger, orange amère|genièvre, angélique|patchouli
+Maison Margiela|Replica Beach Walk|Eau de toilette|bergamote, poivre rose, citron|ylang-ylang, lait de coco, héliotrope|musc, benjoin, cèdre
+Maison Margiela|Replica Coffee Break|Eau de toilette|lavande, menthe|café, mousse de lait|vanille, santal, fève tonka
+Maison Margiela|Replica Sailing Day|Eau de toilette|aldéhydes, notes marines, coriandre|rose, iris, genièvre|algue, ambre gris, bois
+Maison Margiela|Replica Under the Lemon Trees|Eau de toilette|citron vert, petitgrain, cardamome|thé vert, coriandre, maté|cèdre, musc blanc, ciste
+Maison Margiela|Replica Bubble Bath|Eau de toilette|bulles de savon, bergamote, poivre rose|lavande, rose, jasmin|musc blanc, lait de coco, patchouli
+Maison Margiela|Replica When the Rain Stops|Eau de toilette|bergamote, poivre rose, notes aquatiques|rose, jasmin|patchouli, mousse, aiguilles de pin
+Maison Margiela|Replica Autumn Vibes|Eau de toilette|cardamome, poivre rose, coriandre|graine de carotte, muscade, encens|cèdre, mousse, styrax
+Kilian|Black Phantom|Eau de parfum|rhum|café, caramel, amande|santal, héliotrope, sucre
+Kilian|Good Girl Gone Bad|Eau de parfum|osmanthus, jasmin|tubéreuse, rose, narcisse|ambre, cèdre
+Kilian|Straight to Heaven|Eau de parfum|rhum|muscade, jasmin, bois|patchouli, cèdre, vanille, musc
+Kilian|Apple Brandy on the Rocks|Eau de parfum|pomme, bergamote, cardamome|brandy, rhum, ananas|cèdre, mousse, vanille, ambroxan
+Kilian|Moonlight in Heaven|Eau de parfum|pamplemousse, citron, poivre rose|noix de coco, mangue, riz|fève tonka, vétiver
+Frédéric Malle|Portrait of a Lady|Eau de parfum|rose, girofle, framboise, cassis|patchouli, encens, santal|musc, benjoin, ambroxan
+Frédéric Malle|Musc Ravageur|Eau de parfum|bergamote, mandarine, lavande|cannelle, girofle|musc, vanille, ambre, santal
+Frédéric Malle|Carnal Flower|Eau de parfum|bergamote, melon, eucalyptus|tubéreuse, jasmin, ylang-ylang|musc blanc, coco
+Frédéric Malle|French Lover|Eau de parfum|piment, angélique, galbanum|encens, cèdre|vétiver, patchouli, mousse de chêne, musc
+Frédéric Malle|En Passant|Eau de parfum|lilas blanc|concombre, notes aquatiques|blé, musc blanc
+Frédéric Malle|Vétiver Extraordinaire|Eau de parfum|bergamote, orange amère|poivre rose, girofle, vétiver|cèdre, santal, mousse de chêne, musc
+Serge Lutens|Ambre Sultan|Eau de parfum|coriandre, origan, laurier, myrte|ambre, angélique|benjoin, vanille, santal, patchouli
+Serge Lutens|Chergui|Eau de parfum|tabac, miel|foin, iris, rose|encens, santal, ambre
+Serge Lutens|La Fille de Berlin|Eau de parfum|rose|géranium, poivre|musc, patchouli
+Serge Lutens|Un Bois Vanille|Eau de parfum|noix de coco, réglisse|vanille, cire d'abeille, amande|santal, benjoin, fève tonka
+Serge Lutens|Féminité du Bois|Eau de parfum|prune, pêche, cannelle|cèdre, violette, rose|santal, musc, benjoin
+Serge Lutens|Fleurs d'Oranger|Eau de parfum|fleur d'oranger|jasmin, tubéreuse, rose|cumin, muscade, musc
+L'Artisan Parfumeur|Mûre et Musc|Eau de toilette|citron, orange, basilic|mûre, fruits rouges|musc, mousse de chêne
+L'Artisan Parfumeur|Premier Figuier|Eau de toilette|feuille de figuier, galbanum|figue, lait d'amande, santal|noix de coco, bois de figuier
+L'Artisan Parfumeur|Timbuktu|Eau de toilette|mangue verte, poivre rose, cardamome|papyrus, encens, karo karounde|vétiver, myrrhe, patchouli, benjoin
+L'Artisan Parfumeur|La Chasse aux Papillons|Eau de toilette|tilleul, citron|tubéreuse, jasmin, fleur d'oranger|ylang-ylang, poivre rose
+Goutal|Eau d'Hadrien|Eau de toilette|citron, cédrat, pamplemousse|basilic, ylang-ylang|cyprès
+Goutal|Petite Chérie|Eau de parfum|poire, pêche|rose, herbe coupée|vanille, musc
+Goutal|Sables|Eau de parfum|immortelle|poivre, thé|santal, ambre, vanille
+Acqua di Parma|Colonia|Eau de Cologne|citron, orange, bergamote|lavande, romarin, verveine, rose|vétiver, santal, patchouli
+Acqua di Parma|Fico di Amalfi|Eau de toilette|bergamote, citron, pamplemousse, cédrat|nectar de figue, jasmin, poivre rose|bois de figuier, cèdre, benjoin
+Acqua di Parma|Colonia Essenza|Eau de Cologne|bergamote, citron, pamplemousse, néroli|romarin, girofle, jasmin, muguet|vétiver, patchouli, ambre, musc blanc
+Jo Malone|Wood Sage & Sea Salt|Eau de Cologne|ambrette|sel marin|sauge, algue rouge, pamplemousse
+Jo Malone|English Pear & Freesia|Eau de Cologne|poire, melon|freesia, rose|patchouli, musc, rhubarbe, ambre
+Jo Malone|Lime Basil & Mandarin|Eau de Cologne|citron vert, mandarine, bergamote|basilic, thym, lilas, iris|vétiver, patchouli
+Jo Malone|Peony & Blush Suede|Eau de Cologne|pomme rouge|pivoine, jasmin, rose, œillet|daim
+Jo Malone|Myrrh & Tonka|Eau de Cologne|lavande|myrrhe|fève tonka, vanille, amande
+Aesop|Hwyl|Eau de parfum|thym, poivre rose|cyprès, encens|vétiver, cèdre, mousse
+Aesop|Tacit|Eau de parfum|yuzu, agrumes|basilic|vétiver, girofle
+Escentric Molecules|Molecule 01|Eau de toilette|iso e super|iso e super|iso e super
+Escentric Molecules|Escentric 01|Eau de toilette|poivre rose, citron vert, bergamote|iris, jasmin, hédione, encens|iso e super, musc, benjoin
+Juliette Has a Gun|Not a Perfume|Eau de parfum|cétalox|cétalox|cétalox
+Juliette Has a Gun|Lady Vengeance|Eau de parfum|lavande, bergamote|rose bulgare|patchouli, vanille, ambroxan
+Etat Libre d'Orange|You or Someone Like You|Eau de parfum|menthe, bergamote, pamplemousse|rose, cassis, notes vertes|musc blanc, hédione
+Amouage|Interlude Man|Eau de parfum|origan, piment, bergamote|ambre, encens, opoponax, labdanum|cuir, oud, patchouli, santal
+Amouage|Reflection Man|Eau de parfum|romarin, poivre rose, petitgrain|néroli, jasmin, iris, ylang-ylang|santal, vétiver, cèdre, patchouli
+Amouage|Jubilation XXV Man|Eau de parfum|mûre, orange, coriandre, labdanum, oliban|rose, miel, cannelle, orchidée|oud, myrrhe, patchouli, ambre, mousse
+Amouage|Gold Woman|Eau de parfum|rose, muguet, encens|myrrhe, iris, jasmin|ambre gris, civette, musc, cèdre
+Amouage|Guidance|Eau de parfum|poire, noisette, encens|rose, osmanthus, jasmin, safran|santal, vanille, ambre gris, labdanum
+Xerjoff|Alexandria II|Eau de parfum|bois de rose, lavande, cannelle, pomme|rose, cèdre, muguet|oud, santal, ambre, vanille, musc
+Xerjoff|Torino 21|Eau de parfum|menthe, citron, basilic, thym|lavande, jasmin, romarin, verveine|musc, thé
+Xerjoff|Renaissance|Eau de parfum|citron, bergamote, mandarine, petitgrain|menthe, muguet, rose|ambre, cèdre, musc, patchouli
+Initio|Side Effect|Eau de parfum|rhum|tabac, cannelle, safran|vanille, benjoin, santal
+Initio|Musk Therapy|Eau de parfum|cassis, bergamote, mandarine|magnolia, ylang-ylang|santal, musc blanc
+Nishane|Ani|Extrait|gingembre, bergamote, poivre rose, notes vertes|cardamome, cassis, rose turque|vanille, benjoin, santal, ambre gris
+Nishane|Hundred Silent Ways|Extrait|pêche, mandarine, tubéreuse|gardénia, jasmin, iris|vanille, santal, vétiver
+Mancera|Cedrat Boise|Eau de parfum|citron, cassis, bergamote, épices|jasmin, patchouli, fruits|cèdre, cuir, santal, vanille, mousse de chêne
+Mancera|Red Tobacco|Eau de parfum|cannelle, oud, encens, safran, pomme|patchouli, jasmin|tabac, vanille, ambre, santal, gaïac
+Mancera|Instant Crush|Eau de parfum|safran, gingembre, mandarine, bergamote|rose, jasmin, bois ambré|vanille, santal, musc, mousse de chêne
+Montale|Intense Café|Eau de parfum|notes florales|rose, café|vanille, ambre, musc blanc
+Montale|Arabians Tonka|Eau de parfum|safran, bergamote|rose, oud|fève tonka, sucre, ambre, musc
+Montale|Black Aoud|Eau de parfum|rose, mandarine|patchouli, labdanum|oud, musc
+Memo Paris|African Leather|Eau de parfum|bergamote, cardamome, cumin, safran|géranium, patchouli|cuir, oud, vétiver, musc
+Penhaligon's|Halfeti|Eau de parfum|cyprès, safran, pamplemousse, cardamome|rose, jasmin, muscade|cuir, oud, ambre, patchouli, fève tonka
+Penhaligon's|The Tragedy of Lord George|Eau de parfum|brandy|savon à barbe|fève tonka, ambre, bois
+Bond No. 9|Bleecker Street|Eau de parfum|violette, cassis, thym, myrtille|jasmin, cannelle, cèdre|vanille, caramel, patchouli, daim
+Tiziana Terenzi|Kirke|Extrait|fruit de la passion, pêche, framboise, poire|muguet|musc, vanille, santal, patchouli
+Vilhelm Parfumerie|Mango Skin|Eau de parfum|mangue, poivre noir|frangipanier, iris, mûre|vanille, patchouli, sucre
+D.S. & Durga|I Don't Know What|Eau de parfum|bergamote|iso e super, iris|vétiver, civette, ambroxan
+Matière Première|Santal Austral|Eau de parfum|santal d'Australie|iris, fève tonka|cèdre, ambroxan
+BDK Parfums|Gris Charnel|Eau de parfum|figue, thé noir, cardamome|iris, vétiver bourbon|santal, fève tonka
+BDK Parfums|Rouge Smoking|Eau de parfum|cerise noire, bergamote, poivre rose|héliotrope, vanille, labdanum|fève tonka, ambroxan, cachemeran, musc
+Essential Parfums|Bois Impérial|Eau de parfum|basilic thaï, poivre du Sichuan, petitgrain|bois d'akigala, vétiver|ambrofix, patchouli
+Louis Vuitton|L'Immensité|Eau de parfum|pamplemousse, gingembre, bergamote|sauge, romarin, géranium, notes aquatiques|ambroxan, ambre, labdanum
+Louis Vuitton|Ombre Nomade|Eau de parfum|framboise, safran|rose, encens, géranium|oud, benjoin, bouleau, bois ambré
+Louis Vuitton|Imagination|Eau de parfum|cédrat, bergamote, orange|néroli, gingembre, cannelle|thé noir, ambroxan, gaïac, encens
+Louis Vuitton|Afternoon Swim|Eau de parfum|orange, mandarine, bergamote|gingembre|ambre gris
+Lattafa|Khamrah Qahwa|Eau de parfum|cannelle, cardamome, gingembre|praline, fruits confits, fleurs blanches|café, vanille, fève tonka, benjoin, musc
+Lattafa|Asad|Eau de parfum|poivre noir, ananas, tabac|café, patchouli, iris|vanille, ambre, benjoin, labdanum
+Lattafa|Yara|Eau de parfum|orchidée, héliotrope, mandarine|accord gourmand, fruits tropicaux|vanille, musc, santal
+Lattafa|Oud for Glory|Eau de parfum|safran, muscade, lavande|oud, patchouli|musc, oud
+Lattafa|Raghba|Eau de parfum|vanille, sucre|encens, oud|santal, musc
+Lattafa|Fakhar Black|Eau de parfum|pomme, bergamote, gingembre|lavande, sauge, genièvre, géranium|fève tonka, bois ambré, cèdre, vétiver
+Lattafa|Ana Abiyedh Rouge|Eau de parfum|safran, bergamote, poire|jasmin, amande amère|ambre, cèdre, musc
+Afnan|9PM|Eau de parfum|pomme, cannelle, lavande, bergamote|fleur d'oranger, muguet|vanille, fève tonka, ambre, patchouli
+Afnan|Supremacy Silver|Eau de parfum|ananas, pomme, cassis, bergamote|bouleau, patchouli, jasmin, rose|musc, ambre gris, mousse de chêne, vanille
+Armaf|Club de Nuit Milestone|Eau de parfum|notes marines, fruits rouges, bergamote|santal, bois blancs, violette|musc, ambroxan, vétiver
+Al Haramain|Amber Oud Gold Edition|Eau de parfum|bergamote, notes vertes|melon, ananas, ambre, notes sucrées|vanille, musc, bois
+Al Haramain|L'Aventure|Eau de parfum|citron, bergamote, élémi|jasmin, muguet, bois|ambre, musc, patchouli
+Rasasi|Hawas for Him|Eau de parfum|pomme, bergamote, citron, cannelle|notes aquatiques, prune, fleur d'oranger, cardamome|ambre gris, musc, patchouli, bois flotté
+Nautica|Voyage|Eau de toilette|pomme, notes vertes|lotus, mimosa|cèdre, musc, mousse, ambre
+Guy Laroche|Drakkar Noir|Eau de toilette|lavande, romarin, citron, basilic|coriandre, genièvre, œillet, cannelle|sapin, cuir, patchouli, mousse de chêne
+Guy Laroche|Fidji|Eau de toilette|galbanum, jacinthe, citron, bergamote|œillet, iris, jasmin, rose|musc, vétiver, santal, mousse de chêne
+Ralph Lauren|Polo|Eau de toilette|basilic, genièvre, artémise, coriandre|aiguilles de pin, cuir, géranium|tabac, mousse de chêne, patchouli, vétiver
+Ralph Lauren|Polo Blue|Eau de toilette|melon, concombre, mandarine|basilic, sauge, géranium|daim, musc, bois
+Ralph Lauren|Ralph's Club|Eau de parfum|lavande, pomme|sauge sclarée, fleur d'oranger|vétiver, patchouli, cèdre
+Estée Lauder|Youth-Dew|Eau de parfum|aldéhydes, orange, pêche, bergamote|cannelle, girofle, rose, jasmin|ambre, patchouli, encens, vanille
+Estée Lauder|Pleasures|Eau de parfum|freesia, violette, notes vertes|pivoine, lys, muguet, rose|santal, musc, cèdre
+Estée Lauder|Beautiful|Eau de parfum|rose, mandarine, cassis, jacinthe|tubéreuse, fleur d'oranger, muguet, jasmin|santal, vétiver, mousse de chêne, vanille
+Clinique|Happy|Eau de parfum|pamplemousse, bergamote, mandarine, pomme|orchidée, muguet, freesia|mimosa, magnolia, musc, ambre
+Clinique|Aromatics Elixir|Eau de parfum|camomille, sauge sclarée, verveine, coriandre|rose, jasmin, géranium, tubéreuse|patchouli, mousse de chêne, vétiver, encens
+Elizabeth Arden|Green Tea|Eau de toilette|citron, bergamote, menthe, rhubarbe|thé vert, jasmin, fenouil, œillet|mousse de chêne, musc, ambre blanc
+Bulgari|Eau Parfumée au Thé Vert|Eau de Cologne|bergamote, mandarine, coriandre, cardamome|jasmin, muguet, rose|thé vert, cèdre, bois
+Comme des Garçons|Wonderwood|Eau de parfum|poivre, bergamote, muscade, encens|cyprès, gaïac, bois de cachemire|santal, cèdre, vétiver, oud
+Comme des Garçons|2 Man|Eau de toilette|encens, aldéhydes, muscade|safran, iris, cumin|cuir, vétiver, acajou
+Comme des Garçons|Avignon|Eau de toilette|camomille romaine, élémi|encens, ciste|vanille, patchouli, bois de rose, ambrette`.split('\n').map(l=>{const [marque,nom,conc,tete,coeur,fond]=l.split('|');return{marque,nom,conc,tete,coeur,fond}});
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’']/g,"'").trim();
@@ -250,7 +642,7 @@ function fiche(p){const neuf=!p;cur=p?{...p,saisons:[...p.saisons]}:{id:Date.now
   $('#titre').textContent=neuf?'Nouveau':'Fiche';champs.forEach(c=>F[c].value=cur[c]||'');F.prix.value=cur.prix!=null?String(cur.prix).replace('.',','):'';
   $('#suppr').hidden=$('#bouger').hidden=neuf;$('#sugg').hidden=true;$('#infoP').textContent=neuf?'Choisis un parfum proposé sous le nom pour remplir la pyramide.':'';sale=false;etat();puces();$('#dF').showModal();$('#dF').scrollTop=0;if(neuf)F.nom.focus()}
 function remplit(x){['nom','marque','conc','tete','coeur','fond'].forEach(c=>F[c].value=x[c]);$('#sugg').hidden=true;sale=true;$('#infoP').textContent='Pyramide remplie automatiquement. Elle peut varier selon les sources et les versions, corrige-la si besoin.'}
-F.nom.oninput=()=>{const w=norm(F.nom.value).split(/\s+/).filter(Boolean),S=$('#sugg');const r=norm(F.nom.value).length<2?[]:BASE.filter(x=>{const t=norm(x.marque+' '+x.nom);return w.every(y=>t.includes(y))}).slice(0,6);
+F.nom.oninput=()=>{const w=norm(F.nom.value).split(/\s+/).filter(Boolean),S=$('#sugg');const r=norm(F.nom.value).length<2?[]:BASE.filter(x=>{const t=norm(x.marque+' '+x.nom);return w.every(y=>t.includes(y))}).slice(0,40);
   S.replaceChildren(...r.map(x=>{const b=el('button','',x.nom+' ');b.type='button';b.append(el('small','',x.marque+', '+x.conc));b.onclick=()=>remplit(x);return b}));S.hidden=!r.length;
   if(!cur.nom)$('#infoP').textContent=norm(F.nom.value).length>2&&!r.length?'Parfum absent de la base intégrée : remplis la pyramide à la main.':'Choisis un parfum proposé sous le nom pour remplir la pyramide.'};
 F.nom.onchange=()=>setTimeout(()=>{if(F.tete.value||F.coeur.value||F.fond.value)return;const r=BASE.filter(x=>norm(x.nom)===norm(F.nom.value)&&(!F.marque.value||norm(x.marque)===norm(F.marque.value)));if(r.length===1)remplit(r[0])},250);

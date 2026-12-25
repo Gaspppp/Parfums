@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mes parfums</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Parfums">
+<meta name="theme-color" content="#ffffff"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<style>
+:root{--jaune:#FBEBC8;--rose:#F8D9DF;--lilas:#DFD9F2;--sauge:#D3E6D9;--encre:#2E2B38;--gris:#6B6776;--trait:#ECEAF0;color-scheme:light}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+body{font:16px/1.45 -apple-system,system-ui,sans-serif;color:var(--encre);background:#fff;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;min-height:44px}
+:focus-visible{outline:2px solid var(--encre);outline-offset:2px}
+main{max-width:620px;margin:auto;padding:calc(env(safe-area-inset-top) + 18px) 20px calc(env(safe-area-inset-bottom) + 110px)}
+.ligne{display:flex;align-items:center;gap:10px}.ligne>.g{flex:1;min-width:0}
+h1{font-size:30px;font-weight:600;letter-spacing:-.02em;flex:1}h2{font-size:19px;font-weight:600}
+.onglets{display:flex;background:#F7F6F9;border-radius:14px;padding:4px;margin:16px 0 12px}
+.onglets button{flex:1;border-radius:11px;color:var(--gris)}.onglets [aria-pressed=true]{background:var(--sauge);color:var(--encre);font-weight:600}
+input,select,textarea{width:100%;min-height:46px;border:1px solid var(--trait);border-radius:12px;padding:10px 12px;background:#fff;-webkit-appearance:none;appearance:none;text-align:left}
+textarea{min-height:92px;resize:vertical;display:block}input::placeholder,textarea::placeholder{color:#827E8D}
+input::-webkit-date-and-time-value{text-align:left}
+.doux{background:#F7F6F9;border-radius:12px;padding:0 14px}.plein{background:var(--sauge);border-radius:12px;padding:0 18px;font-weight:600}
+#filtres{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+#liste{list-style:none;padding:0;margin-top:14px}#liste li{border-bottom:1px solid var(--trait)}
+.carte{display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:14px 0}
+.carte img,.flacon{width:52px;height:64px;border-radius:10px;flex:none;object-fit:cover}
+.carte b{display:block;font-weight:600;overflow-wrap:anywhere}.carte small{display:block;color:var(--gris);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.txt{flex:1;min-width:0}.score{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.score i{font-style:normal;font-weight:400;color:var(--gris);font-size:13px}
+#vide{text-align:center;color:var(--gris);padding:64px 20px}#vide p{margin-top:12px}
+#plus{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 20px);background:var(--encre);color:#fff;border-radius:26px;min-height:52px;padding:0 24px;font-weight:600;white-space:nowrap}
+dialog{border:0;padding:0;background:#fff;color:inherit;width:100%;max-width:620px;height:100dvh;max-height:none;margin:0 auto;overscroll-behavior:contain}
+dialog::backdrop{background:#2E2B3833}
+.haut{position:sticky;top:0;background:#fff;z-index:2;padding:calc(env(safe-area-inset-top) + 10px) 20px 10px;border-bottom:1px solid var(--trait)}.haut h2{flex:1;text-align:center}
+.corps{padding:18px 20px calc(env(safe-area-inset-bottom) + 40px);display:grid;gap:16px}
+label,.lab{display:block;font-size:14px;color:var(--gris)}label>input,label>select,label>textarea{margin-top:5px;font-size:16px;color:var(--encre)}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:12px}.deux>*{min-width:0}
+#sugg{border:1px solid var(--trait);border-radius:12px;overflow:hidden}#sugg button{display:block;width:100%;text-align:left;padding:9px 12px;border-bottom:1px solid var(--trait)}#sugg button:last-child{border:0}#sugg small{color:var(--gris)}
+.pyr{border-radius:16px;overflow:hidden}.pyr label{padding:10px 14px 12px;color:var(--encre);font-weight:600}.pyr input{background:#ffffffb8;border-color:transparent;font-weight:400}
+.t{background:var(--jaune)}.c{background:var(--rose)}.f{background:var(--lilas)}
+.aide{font-size:14px;color:var(--gris)}
+.puces{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.puces button{flex:1 0 auto;min-width:44px;background:#F7F6F9;border-radius:11px;padding:0 10px}.puces [aria-pressed=true]{background:var(--sauge);font-weight:600}
+#n10{display:grid;grid-template-columns:repeat(5,1fr)}
+#apercu{width:84px;height:104px;object-fit:cover;border-radius:12px}
+.danger{color:#A3324A}
+</style></head><body>
+<main>
+<div class="ligne"><h1>Mes parfums</h1><button class="doux" id="bSauv">Sauvegarde</button></div>
+<div class="onglets"><button data-l="sentis"></button><button data-l="envies"></button></div>
+<div class="ligne"><input class="g" id="q" type="search" placeholder="Rechercher" aria-label="Rechercher"><button class="doux" id="bF" aria-expanded="false">Filtres</button></div>
+<div id="filtres" hidden>
+<select id="fM" aria-label="Marque"></select><select id="fN" aria-label="Note olfactive"></select>
+<select id="fS" aria-label="Saison"><option value="">Toutes saisons</option><option>Printemps</option><option>Été</option><option>Automne</option><option>Hiver</option></select>
+<select id="fR" aria-label="Note minimale"><option value="">Toute note /10</option><option value="5">5 et plus</option><option value="7">7 et plus</option><option value="8">8 et plus</option><option value="9">9 et plus</option></select>
+<select id="tri" aria-label="Tri"><option value="recent">Plus récents</option><option value="nom">Nom</option><option value="marque">Marque</option><option value="score">Mieux notés</option><option value="prix">Prix croissant</option></select>
+<button class="doux" id="raz">Effacer</button></div>
+<ul id="liste"></ul><div id="vide" hidden></div>
+</main>
+<button id="plus">Ajouter un parfum</button>
+
+<dialog id="dF" aria-labelledby="titre"><form id="form" autocomplete="off">
+<div class="haut ligne"><button type="button" id="annuler">Annuler</button><h2 id="titre"></h2><button class="plein">Enregistrer</button></div>
+<div class="corps">
+<button type="button" class="plein" id="bouger"></button>
+<label>Nom<input name="nom" required placeholder="Commence à taper le nom"></label><div id="sugg" hidden></div>
+<div class="deux"><label>Marque<input name="marque"></label><label>Concentration<select name="conc"><option value="">Non précisée</option><option>Eau de Cologne</option><option>Eau de toilette</option><option>Eau de parfum</option><option>Parfum</option><option>Extrait</option></select></label></div>
+<div><div class="pyr"><label class="t">Tête<input name="tete" placeholder="bergamote, citron"></label><label class="c">Cœur<input name="coeur" placeholder="rose, jasmin"></label><label class="f">Fond<input name="fond" placeholder="santal, musc"></label></div><p class="aide" id="infoP" style="margin-top:8px" role="status"></p></div>
+<div class="vecu"><span class="lab">Ma note sur 10</span><div class="puces" id="n10"></div></div>
+<label class="vecu">Mon avis<textarea name="avis"></textarea></label>
+<div class="deux vecu"><label>Senti le<input name="date" type="date"></label><label>Où<input name="lieu"></label></div>
+<label class="vecu">Tenue<select name="tenue"><option value="">Non précisée</option><option>Moins de 3 h</option><option>3 à 6 h</option><option>6 à 10 h</option><option>Plus de 10 h</option></select></label>
+<div><span class="lab">Saison</span><div class="puces" id="sais"></div></div>
+<label>Prix en €<input name="prix" inputmode="decimal"></label>
+<div><span class="lab">Photo</span><div class="ligne" style="margin-top:6px"><img id="apercu" alt="Photo du parfum" hidden><button type="button" class="doux" id="bPh">Choisir une photo</button><button type="button" id="xPh" class="danger" hidden>Retirer</button></div><input type="file" accept="image/*" id="ph" hidden></div>
+<button type="button" class="danger" id="suppr">Supprimer ce parfum</button>
+</div></form></dialog>
+
+<dialog id="dS" aria-labelledby="ts"><div class="haut ligne"><h2 id="ts" style="text-align:left">Sauvegarde</h2><button id="fS2" class="plein">Fermer</button></div><div class="corps">
+<p>Tes parfums sont enregistrés seulement sur cet appareil. Exporte-les régulièrement et garde le fichier dans iCloud Drive.</p><p class="aide" id="der"></p>
+<button class="plein" id="exp">Exporter mes données</button><button class="doux" id="imp">Importer une sauvegarde</button><input type="file" id="fi" hidden>
+<p class="aide">L'import complète ta bibliothèque. Un parfum déjà présent est remplacé par la version du fichier.</p></div></dialog>
+
+<script>
+// Marque|Nom|Concentration|Tête|Cœur|Fond
+const BASE=`Dior|Sauvage|Eau de toilette|bergamote, poivre|lavande, poivre du Sichuan, géranium|ambroxan, cèdre, labdanum
+Dior|Sauvage|Eau de parfum|bergamote|lavande, poivre du Sichuan, anis étoilé, muscade|ambroxan, vanille
+Dior|Fahrenheit|Eau de toilette|mandarine, lavande, aubépine|feuille de violette, muscade, cèdre|cuir, vétiver, patchouli
+Dior|Dior Homme Intense|Eau de parfum|lavande|iris, ambrette, poire|cèdre, vétiver
+Dior|J'adore|Eau de parfum|poire, melon, bergamote|jasmin, rose, muguet|musc, vanille, cèdre
+Dior|Miss Dior|Eau de parfum|muguet, pivoine|rose, iris|musc, vanille, santal
+Dior|Hypnotic Poison|Eau de toilette|noix de coco, prune, abricot|jasmin, tubéreuse, carvi|amande, vanille, santal
+Dior|Poison|Eau de toilette|coriandre, prune, baies sauvages|tubéreuse, encens, miel|vanille, ambre, opoponax
+Dior|Eau Sauvage|Eau de toilette|citron, bergamote, romarin|hédione, jasmin, lavande|vétiver, mousse de chêne
+Chanel|N°5|Eau de parfum|aldéhydes, ylang-ylang, néroli|jasmin, rose|santal, vanille, vétiver
+Chanel|Coco Mademoiselle|Eau de parfum|orange, bergamote|rose, jasmin|patchouli, vétiver, vanille, musc blanc
+Chanel|Coco|Eau de parfum|coriandre, mandarine, pêche|rose, girofle, jasmin|ambre, santal, vanille
+Chanel|Chance|Eau de toilette|poivre rose, citron, ananas|jasmin, iris|patchouli, musc, vanille
+Chanel|Chance Eau Tendre|Eau de toilette|coing, pamplemousse|jasmin, jacinthe|musc blanc, iris, cèdre
+Chanel|Bleu de Chanel|Eau de toilette|citron, menthe, pamplemousse, poivre rose|gingembre, muscade, jasmin|encens, cèdre, santal, vétiver
+Chanel|Bleu de Chanel|Eau de parfum|pamplemousse, citron, menthe, poivre rose|gingembre, muscade, jasmin|encens, ambre, cèdre, santal
+Chanel|Allure Homme Sport|Eau de toilette|orange, notes marines, aldéhydes|poivre, néroli, cèdre|fève tonka, musc blanc, ambre
+Chanel|Égoïste|Eau de toilette|mandarine, coriandre, bois de rose|cannelle, rose, œillet|santal, vanille, tabac
+Chanel|Antaeus|Eau de toilette|sauge, myrte, coriandre|thym, basilic, rose|castoréum, patchouli, mousse de chêne
+Guerlain|Shalimar|Eau de parfum|bergamote, citron|iris, jasmin, rose|vanille, benjoin, fève tonka, encens
+Guerlain|Mitsouko|Eau de parfum|bergamote|pêche, rose, jasmin|mousse de chêne, épices, vétiver
+Guerlain|L'Heure Bleue|Eau de parfum|anis, bergamote|héliotrope, œillet, violette|iris, vanille, benjoin
+Guerlain|La Petite Robe Noire|Eau de parfum|cerise noire, amande, bergamote|rose, réglisse|thé fumé, patchouli, vanille
+Guerlain|Mon Guerlain|Eau de parfum|lavande, bergamote|jasmin, iris|vanille, santal, coumarine
+Guerlain|Vétiver|Eau de toilette|citron, bergamote, coriandre|vétiver, muscade, poivre|tabac, fève tonka
+Guerlain|L'Homme Idéal|Eau de parfum|amande, bergamote|cuir, rose, vanille|fève tonka, santal
+Guerlain|Habit Rouge|Eau de toilette|citron, bergamote, orange|œillet, cannelle, patchouli|vanille, cuir, benjoin
+Yves Saint Laurent|Libre|Eau de parfum|lavande, mandarine, cassis, petitgrain|lavande, fleur d'oranger, jasmin|vanille, musc, cèdre, ambre gris
+Yves Saint Laurent|Black Opium|Eau de parfum|poire, poivre rose, fleur d'oranger|café, jasmin, amande amère|vanille, patchouli, cèdre
+Yves Saint Laurent|Opium|Eau de parfum|mandarine, bergamote, girofle|myrrhe, jasmin, œillet|ambre, vanille, patchouli
+Yves Saint Laurent|Mon Paris|Eau de parfum|fraise, framboise, poire|datura, pivoine, jasmin|patchouli, musc blanc, ambroxan
+Yves Saint Laurent|Y|Eau de parfum|pomme, gingembre, bergamote|sauge, genièvre, géranium|bois ambré, fève tonka, cèdre
+Yves Saint Laurent|La Nuit de L'Homme|Eau de toilette|cardamome|lavande, cèdre, bergamote|vétiver, carvi
+Yves Saint Laurent|MYSLF|Eau de parfum|bergamote|fleur d'oranger|patchouli, ambrofix
+Yves Saint Laurent|Kouros|Eau de toilette|aldéhydes, coriandre, armoise|œillet, géranium, cannelle|miel, encens, civette
+Hermès|Terre d'Hermès|Eau de toilette|orange, pamplemousse|poivre, pélargonium, silex|vétiver, cèdre, benjoin, patchouli
+Hermès|Un Jardin sur le Nil|Eau de toilette|mangue verte, pamplemousse|lotus, jonc|sycomore, encens
+Hermès|Twilly d'Hermès|Eau de parfum|gingembre|tubéreuse|santal
+Hermès|H24|Eau de toilette|sauge sclarée|narcisse|bois de rose, sclarène
+Lancôme|La Vie est Belle|Eau de parfum|cassis, poire|iris, jasmin, fleur d'oranger|praline, vanille, patchouli, fève tonka
+Lancôme|Trésor|Eau de parfum|pêche, abricot, rose|rose, iris, héliotrope|santal, vanille, musc
+Lancôme|Hypnôse|Eau de parfum|fleur de la passion|jasmin, gardénia|vanille, vétiver
+Lancôme|Idôle|Eau de parfum|bergamote, poire|rose, jasmin|musc blanc, vanille, patchouli
+Mugler|Angel|Eau de parfum|barbe à papa, melon, bergamote|miel, fruits rouges, prune|patchouli, chocolat, caramel, vanille
+Mugler|Alien|Eau de parfum|jasmin sambac|bois de cachemire|ambre blanc
+Mugler|A*Men|Eau de toilette|menthe, lavande, coriandre|miel, caramel, patchouli|café, vanille, fève tonka
+Jean Paul Gaultier|Le Male|Eau de toilette|menthe, lavande, cardamome|cannelle, fleur d'oranger, carvi|vanille, fève tonka, santal
+Jean Paul Gaultier|Le Male Le Parfum|Eau de parfum|cardamome|lavande, iris|vanille, notes orientales, bois
+Jean Paul Gaultier|Ultra Male|Eau de toilette|poire, lavande, menthe|cannelle, sauge|vanille noire, ambre, cèdre
+Jean Paul Gaultier|Scandal|Eau de parfum|orange sanguine|miel, gardénia|patchouli, cire d'abeille, caramel
+Jean Paul Gaultier|Classique|Eau de toilette|rose, anis étoilé, mandarine|orchidée, gingembre, fleur d'oranger|vanille, ambre
+Paco Rabanne|1 Million|Eau de toilette|pamplemousse, menthe, mandarine sanguine|cannelle, rose, épices|cuir, ambre, patchouli
+Paco Rabanne|Invictus|Eau de toilette|pamplemousse, notes marines, mandarine|laurier, jasmin|ambre gris, gaïac, patchouli
+Paco Rabanne|Phantom|Eau de toilette|citron|lavande|vanille
+Paco Rabanne|Lady Million|Eau de parfum|framboise, néroli, citron amer|fleur d'oranger, jasmin, gardénia|patchouli, miel, ambre
+Paco Rabanne|Olympéa|Eau de parfum|mandarine verte, jasmin d'eau|vanille salée|ambre gris, santal
+Giorgio Armani|Acqua di Giò|Eau de toilette|bergamote, citron vert, mandarine|notes marines, jasmin, romarin|cèdre, musc blanc, patchouli
+Giorgio Armani|Acqua di Giò Profumo|Parfum|notes marines, bergamote|romarin, sauge, géranium|encens, patchouli
+Giorgio Armani|Armani Code|Eau de toilette|citron, bergamote|anis étoilé, fleur d'olivier, gaïac|cuir, tabac, fève tonka
+Giorgio Armani|Stronger With You|Eau de toilette|cardamome, poivre rose, feuille de violette|sauge|marron glacé, vanille
+Giorgio Armani|Sì|Eau de parfum|cassis|rose, freesia|vanille, patchouli, ambroxan
+Giorgio Armani|My Way|Eau de parfum|bergamote, fleur d'oranger|tubéreuse, jasmin|vanille, cèdre, musc blanc
+Givenchy|L'Interdit|Eau de parfum|poire, bergamote|tubéreuse, fleur d'oranger, jasmin|patchouli, vétiver, vanille
+Givenchy|Gentleman|Eau de parfum|poivre, lavande|iris|benjoin, patchouli, vanille
+Azzaro|The Most Wanted|Eau de parfum|cardamome|caramel|bois ambré
+Azzaro|Wanted|Eau de toilette|citron, gingembre, lavande|cardamome, genièvre, pomme|fève tonka, vétiver, bois ambré
+Azzaro|Chrome|Eau de toilette|citron, ananas, néroli|jasmin, coriandre|musc, cèdre, mousse de chêne
+Dolce & Gabbana|Light Blue|Eau de toilette|citron de Sicile, pomme, cèdre|bambou, jasmin, rose blanche|cèdre, musc, ambre
+Dolce & Gabbana|The One for Men|Eau de parfum|pamplemousse, coriandre, basilic|cardamome, gingembre, fleur d'oranger|ambre, tabac, cèdre
+Versace|Eros|Eau de toilette|menthe, pomme verte, citron|fève tonka, géranium, ambroxan|vanille, vétiver, cèdre
+Versace|Dylan Blue|Eau de toilette|bergamote, pamplemousse, feuille de figuier|poivre, papyrus, ambroxan|encens, musc, fève tonka
+Versace|Bright Crystal|Eau de toilette|grenade, yuzu|pivoine, lotus, magnolia|musc, acajou, ambre
+Viktor & Rolf|Flowerbomb|Eau de parfum|bergamote, thé, osmanthus|jasmin, rose, orchidée, freesia|patchouli, musc
+Viktor & Rolf|Spicebomb Extreme|Eau de parfum|poivre noir, pamplemousse|cannelle, carvi, lavande|tabac, vanille
+Prada|L'Homme|Eau de toilette|néroli, poivre noir, cardamome|iris, violette, géranium|cèdre, patchouli, ambre
+Prada|Luna Rossa Carbon|Eau de toilette|bergamote, poivre|lavande, notes métalliques|ambroxan, patchouli
+Prada|Paradoxe|Eau de parfum|poire, bergamote, néroli|fleur d'oranger, jasmin|ambre, vanille, musc blanc
+Valentino|Uomo Born in Roma|Eau de toilette|sel, feuille de violette|sauge, gingembre|vétiver, bois
+Valentino|Donna Born in Roma|Eau de parfum|cassis, poivre rose, bergamote|jasmin|vanille, bois de cachemire
+Burberry|Her|Eau de parfum|fraise, framboise, mûre|jasmin, violette|musc, ambre, bois de cachemire
+Burberry|Goddess|Eau de parfum|lavande, vanille|cacao, gingembre|absolue de vanille
+Carolina Herrera|Good Girl|Eau de parfum|amande, café|tubéreuse, jasmin|fève tonka, cacao, vanille
+Carolina Herrera|Bad Boy|Eau de toilette|poivre noir, poivre blanc, bergamote|sauge, cèdre|fève tonka, cacao
+Chloé|Chloé|Eau de parfum|pivoine, litchi, freesia|rose, muguet, magnolia|cèdre, ambre
+Narciso Rodriguez|For Her|Eau de toilette|osmanthus, fleur d'oranger|musc, ambre|vanille, vétiver, bois
+Issey Miyake|L'Eau d'Issey pour Homme|Eau de toilette|yuzu, bergamote, citron|lotus bleu, muscade|santal, vétiver, cèdre
+Davidoff|Cool Water|Eau de toilette|notes marines, menthe, lavande|géranium, néroli, jasmin|cèdre, musc, tabac
+Calvin Klein|CK One|Eau de toilette|citron, bergamote, ananas|violette, thé vert, jasmin|musc, ambre, cèdre
+Montblanc|Explorer|Eau de parfum|bergamote, poivre rose, sauge|vétiver, cuir|ambroxan, patchouli, cacao
+Montblanc|Legend|Eau de toilette|bergamote, lavande, ananas|pomme, géranium, rose|fève tonka, santal
+Cacharel|Anaïs Anaïs|Eau de toilette|jacinthe, chèvrefeuille, galbanum|lys, muguet, jasmin|santal, cèdre, encens
+Kenzo|Flower by Kenzo|Eau de parfum|aubépine, rose|violette, rose, jasmin|vanille, musc blanc, encens
+Cartier|Déclaration|Eau de toilette|bergamote, orange amère, bouleau|cardamome, cumin, armoise|cèdre, vétiver, cuir
+Tom Ford|Black Orchid|Eau de parfum|truffe, cassis, ylang-ylang|orchidée, épices, fruits|patchouli, chocolat noir, vanille, encens
+Tom Ford|Tobacco Vanille|Eau de parfum|feuille de tabac, épices|vanille, cacao, fève tonka, fleur de tabac|fruits secs, bois
+Tom Ford|Oud Wood|Eau de parfum|cardamome, bois de rose, poivre du Sichuan|oud, santal, vétiver|fève tonka, vanille, ambre
+Tom Ford|Lost Cherry|Eau de parfum|cerise noire, liqueur de cerise, amande amère|griotte, rose, jasmin|baume du Pérou, fève tonka, santal
+Tom Ford|Ombré Leather|Eau de parfum|cardamome|cuir, jasmin sambac|ambre, mousse, patchouli
+Tom Ford|Neroli Portofino|Eau de parfum|bergamote, citron, mandarine|fleur d'oranger, néroli, jasmin|ambre, musc
+Creed|Aventus|Eau de parfum|ananas, bergamote, cassis, pomme|bouleau, patchouli, rose, jasmin|musc, mousse de chêne, ambre gris, vanille
+Creed|Green Irish Tweed|Eau de parfum|verveine citronnée, iris|feuille de violette|ambre gris, santal
+Creed|Silver Mountain Water|Eau de parfum|bergamote, mandarine|thé vert, cassis|musc, santal, galbanum
+Maison Francis Kurkdjian|Baccarat Rouge 540|Eau de parfum|safran, jasmin|bois ambré, ambre gris|résine de sapin, cèdre
+Maison Francis Kurkdjian|Grand Soir|Eau de parfum|labdanum|benjoin, fève tonka|vanille, ambre
+Parfums de Marly|Layton|Eau de parfum|pomme, lavande, bergamote, mandarine|géranium, violette, jasmin|vanille, cardamome, santal, gaïac
+Parfums de Marly|Delina|Eau de parfum|litchi, rhubarbe, bergamote, muscade|rose turque, pivoine, musc|cachemeran, cèdre, encens
+Parfums de Marly|Herod|Eau de parfum|cannelle, poivre|tabac, encens, osmanthus|vanille, cèdre, vétiver
+Le Labo|Santal 33|Eau de parfum|violette, cardamome|iris, papyrus|santal, cèdre, cuir
+Le Labo|Another 13|Eau de parfum|poire, pomme, agrumes|ambrette, jasmin, mousse|ambroxan, musc
+Byredo|Gypsy Water|Eau de parfum|bergamote, citron, genièvre, poivre|encens, aiguilles de pin, iris|santal, vanille, ambre
+Byredo|Bal d'Afrique|Eau de parfum|bergamote, citron, néroli, tagète|violette, jasmin, cyclamen|vétiver, musc, ambre, cèdre
+Byredo|Mojave Ghost|Eau de parfum|sapotille, ambrette|violette, magnolia, santal|ambre, musc, cèdre
+Diptyque|Philosykos|Eau de toilette|feuille de figuier, figue|noix de coco, notes vertes|bois de figuier, cèdre
+Diptyque|Tam Dao|Eau de toilette|rose, myrte, cyprès|santal, cèdre|musc blanc, ambre
+Diptyque|Do Son|Eau de toilette|fleur d'oranger, rose, iris|tubéreuse|benjoin, musc
+Maison Margiela|Replica By the Fireplace|Eau de toilette|girofle, poivre rose, fleur d'oranger|châtaigne, gaïac, genévrier|vanille, baume du Pérou, cachemeran
+Maison Margiela|Replica Jazz Club|Eau de toilette|poivre rose, citron, néroli|rhum, vétiver, sauge|tabac, vanille, styrax
+Maison Margiela|Replica Lazy Sunday Morning|Eau de toilette|aldéhydes, poire, muguet|rose, iris, fleur d'oranger|musc blanc, ambrette, patchouli
+Kilian|Angels' Share|Eau de parfum|cognac|cannelle, fève tonka, chêne|praline, vanille, santal
+Kilian|Love, Don't Be Shy|Eau de parfum|néroli, bergamote, poivre rose|fleur d'oranger, jasmin, rose|guimauve, vanille, caramel, musc
+Xerjoff|Naxos|Eau de parfum|lavande, bergamote, citron|miel, cannelle, jasmin|tabac, vanille, fève tonka
+Xerjoff|Erba Pura|Eau de parfum|orange, citron, bergamote|fruits|musc blanc, ambre, vanille
+Initio|Oud for Greatness|Eau de parfum|safran, muscade, lavande|oud|patchouli, musc
+Nishane|Hacivat|Extrait|ananas, pamplemousse, bergamote|cèdre, patchouli, jasmin|mousse de chêne, bois
+Lattafa|Khamrah|Eau de parfum|cannelle, muscade, bergamote|datte, praline, tubéreuse|vanille, fève tonka, benjoin, myrrhe
+Armaf|Club de Nuit Intense Man|Eau de toilette|citron, ananas, cassis, pomme|bouleau, rose, jasmin|musc, ambre gris, patchouli, vanille`.split('\n').map(l=>{const [marque,nom,conc,tete,coeur,fond]=l.split('|');return{marque,nom,conc,tete,coeur,fond}});
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’']/g,"'").trim();
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const coupe=s=>String(s||'').split(',').map(x=>x.trim()).filter(Boolean);
+const notes=p=>[...coupe(p.tete),...coupe(p.coeur),...coupe(p.fond)];
+let P=[],onglet='sentis',cur=null,sale=false,db;
+
+const ouvre=()=>new Promise((ok,ko)=>{const r=indexedDB.open('mes-parfums',1);r.onupgradeneeded=()=>r.result.createObjectStore('p',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)});
+const ecrit=f=>new Promise((ok,ko)=>{const t=db.transaction('p','readwrite');f(t.objectStore('p'));t.oncomplete=ok;t.onerror=t.onabort=()=>ko(t.error)});
+const lit=()=>new Promise((ok,ko)=>{const r=db.transaction('p').objectStore('p').getAll();r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)});
+async function essaie(f){try{await f();P=await lit();rendu();return true}catch(e){alert("L'enregistrement a échoué. L'espace de stockage est peut-être plein.");return false}}
+
+function options(s,vide,vals){const v=s.value;s.replaceChildren(new Option(vide,''),...vals.map(x=>new Option(x,x)));s.value=vals.includes(v)?v:''}
+function flacon(){const d=el('div');d.innerHTML='<svg class="flacon" viewBox="0 0 52 64" aria-hidden="true"><rect x="20" y="5" width="12" height="9" rx="2" fill="#D3E6D9"/><clipPath id="k"><rect x="8" y="17" width="36" height="42" rx="8"/></clipPath><g clip-path="url(#k)"><path fill="#FBEBC8" d="M0 17h52v14H0z"/><path fill="#F8D9DF" d="M0 31h52v14H0z"/><path fill="#DFD9F2" d="M0 45h52v14H0z"/></g></svg>';return d.firstChild}
+function rendu(){
+  const n=l=>P.filter(p=>p.liste===l).length;
+  $$('.onglets button').forEach(b=>{b.textContent=(b.dataset.l==='sentis'?'Sentis ':'À sentir ')+n(b.dataset.l);b.setAttribute('aria-pressed',b.dataset.l===onglet)});
+  const ici=P.filter(p=>p.liste===onglet),u=a=>[...new Set(a.filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
+  options($('#fM'),'Toutes marques',u(ici.map(p=>p.marque)));options($('#fN'),'Toutes notes olf.',u(ici.flatMap(notes).map(x=>x.toLowerCase())));
+  $('#fR').hidden=onglet!=='sentis';
+  const q=norm($('#q').value).split(/\s+/).filter(Boolean),m=$('#fM').value,no=$('#fN').value,s=$('#fS').value,r=onglet==='sentis'?+$('#fR').value:0;
+  const nf=[m,no,s,r].filter(Boolean).length;$('#bF').textContent=nf?'Filtres '+nf:'Filtres';
+  let L=ici.filter(p=>{const t=norm([p.nom,p.marque,p.avis,p.lieu,...notes(p)].join(' '));return q.every(w=>t.includes(w))&&(!m||p.marque===m)&&(!no||notes(p).some(x=>x.toLowerCase()===no))&&(!s||p.saisons.includes(s))&&(!r||p.score>=r)});
+  const c=(a,b)=>a.localeCompare(b,'fr');
+  L.sort({recent:(a,b)=>b.cree-a.cree,nom:(a,b)=>c(a.nom,b.nom),marque:(a,b)=>c(a.marque,b.marque)||c(a.nom,b.nom),score:(a,b)=>(b.score||0)-(a.score||0),prix:(a,b)=>(a.prix??1e9)-(b.prix??1e9)}[$('#tri').value]);
+  $('#liste').replaceChildren(...L.map(p=>{const li=el('li'),b=el('button','carte');let i;if(p.photo){i=el('img');i.src=p.photo;i.alt=''}else i=flacon();
+    const t=el('div','txt');t.append(el('b','',p.nom),el('small','',[p.marque,p.conc].filter(Boolean).join(', ')||'Marque non précisée'));const ns=notes(p);if(ns.length)t.append(el('small','',ns.join(', ')));
+    b.append(i,t);if(p.score&&onglet==='sentis'){const z=el('span','score',p.score);z.append(el('i','','/10'));b.append(z)}else if(onglet==='envies'&&p.prix!=null)b.append(el('span','score',p.prix.toLocaleString('fr-FR')+' €'));
+    b.onclick=()=>fiche(p);li.append(b);return li}));
+  const v=$('#vide');v.hidden=!!L.length;if(!L.length)v.replaceChildren(el('h2','',ici.length?'Aucun résultat':onglet==='sentis'?'Aucun parfum senti':'Aucune envie notée'),el('p','',ici.length?'Change ta recherche ou efface les filtres.':onglet==='sentis'?'Ajoute le dernier parfum que tu as senti.':'Ajoute un parfum que tu veux découvrir.'));
+}
+
+const F=$('#form').elements,champs=['nom','marque','conc','tete','coeur','fond','avis','date','lieu','tenue'];
+const auj=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+for(let i=1;i<=10;i++){const b=el('button','',i);b.type='button';b.onclick=()=>{cur.score=cur.score===i?null:i;sale=true;puces()};$('#n10').append(b)}
+['Printemps','Été','Automne','Hiver'].forEach(s=>{const b=el('button','',s);b.type='button';b.onclick=()=>{cur.saisons=cur.saisons.includes(s)?cur.saisons.filter(x=>x!==s):[...cur.saisons,s];sale=true;puces()};$('#sais').append(b)});
+function puces(){[...$('#n10').children].forEach((b,i)=>b.setAttribute('aria-pressed',cur.score===i+1));[...$('#sais').children].forEach(b=>b.setAttribute('aria-pressed',cur.saisons.includes(b.textContent)));
+  $('#apercu').hidden=$('#xPh').hidden=!cur.photo;if(cur.photo)$('#apercu').src=cur.photo;else $('#apercu').removeAttribute('src');$('#bPh').textContent=cur.photo?'Changer':'Choisir une photo'}
+function etat(){const s=cur.liste==='sentis';$$('.vecu').forEach(e=>e.hidden=!s);$('#bouger').textContent=s?'Remettre dans « À sentir »':'Je l’ai senti'}
+function fiche(p){const neuf=!p;cur=p?{...p,saisons:[...p.saisons]}:{id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),liste:onglet,cree:Date.now(),saisons:[],score:null,photo:'',date:onglet==='sentis'?auj():''};
+  $('#titre').textContent=neuf?'Nouveau':'Fiche';champs.forEach(c=>F[c].value=cur[c]||'');F.prix.value=cur.prix!=null?String(cur.prix).replace('.',','):'';
+  $('#suppr').hidden=$('#bouger').hidden=neuf;$('#sugg').hidden=true;$('#infoP').textContent=neuf?'Choisis un parfum proposé sous le nom pour remplir la pyramide.':'';sale=false;etat();puces();$('#dF').showModal();$('#dF').scrollTop=0;if(neuf)F.nom.focus()}
+function remplit(x){['nom','marque','conc','tete','coeur','fond'].forEach(c=>F[c].value=x[c]);$('#sugg').hidden=true;sale=true;$('#infoP').textContent='Pyramide remplie automatiquement. Elle peut varier selon les sources et les versions, corrige-la si besoin.'}
+F.nom.oninput=()=>{const w=norm(F.nom.value).split(/\s+/).filter(Boolean),S=$('#sugg');const r=norm(F.nom.value).length<2?[]:BASE.filter(x=>{const t=norm(x.marque+' '+x.nom);return w.every(y=>t.includes(y))}).slice(0,6);
+  S.replaceChildren(...r.map(x=>{const b=el('button','',x.nom+' ');b.type='button';b.append(el('small','',x.marque+', '+x.conc));b.onclick=()=>remplit(x);return b}));S.hidden=!r.length;
+  if(!cur.nom)$('#infoP').textContent=norm(F.nom.value).length>2&&!r.length?'Parfum absent de la base intégrée : remplis la pyramide à la main.':'Choisis un parfum proposé sous le nom pour remplir la pyramide.'};
+F.nom.onchange=()=>setTimeout(()=>{if(F.tete.value||F.coeur.value||F.fond.value)return;const r=BASE.filter(x=>norm(x.nom)===norm(F.nom.value)&&(!F.marque.value||norm(x.marque)===norm(F.marque.value)));if(r.length===1)remplit(r[0])},250);
+$('#form').addEventListener('input',()=>sale=true);
+const ferme=()=>{if(!sale||confirm('Abandonner les modifications ?'))$('#dF').close()};
+$('#annuler').onclick=ferme;$('#dF').addEventListener('cancel',e=>{e.preventDefault();ferme()});
+$('#bouger').onclick=()=>{cur.liste=cur.liste==='sentis'?'envies':'sentis';if(cur.liste==='sentis'&&!F.date.value)F.date.value=auj();sale=true;etat()};
+$('#form').onsubmit=async e=>{e.preventDefault();const nom=F.nom.value.trim();if(!nom){F.nom.focus();return}
+  const t=F.prix.value.replace(/[\s€]/g,'').replace(',','.'),prix=t===''?null:Number(t);if(prix!==null&&!(prix>=0&&isFinite(prix))){alert('Le prix doit être un nombre, par exemple 89,90.');F.prix.focus();return}
+  champs.forEach(c=>cur[c]=F[c].value.trim());cur.prix=prix;if(await essaie(()=>ecrit(s=>s.put(cur)))){onglet=cur.liste;rendu();$('#dF').close();navigator.storage?.persist?.().catch(()=>{})}};
+$('#suppr').onclick=async()=>{if(confirm('Supprimer « '+cur.nom+' » définitivement ?')&&await essaie(()=>ecrit(s=>s.delete(cur.id))))$('#dF').close()};
+$('#bPh').onclick=()=>$('#ph').click();$('#xPh').onclick=()=>{cur.photo='';sale=true;puces()};
+$('#ph').onchange=e=>{const f=e.target.files[0],pour=cur;e.target.value='';if(!f)return;const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{const k=Math.min(1,800/Math.max(i.width,i.height)),c=el('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);pour.photo=c.toDataURL('image/jpeg',.8);URL.revokeObjectURL(u);sale=true;if(pour===cur)puces()};i.onerror=()=>{URL.revokeObjectURL(u);alert('Cette image ne peut pas être lue.')};i.src=u};
+
+$$('.onglets button').forEach(b=>b.onclick=()=>{onglet=b.dataset.l;rendu()});
+$('#q').oninput=rendu;$$('#filtres select').forEach(s=>s.onchange=rendu);
+$('#bF').onclick=()=>{const f=$('#filtres');f.hidden=!f.hidden;$('#bF').setAttribute('aria-expanded',!f.hidden)};
+$('#raz').onclick=()=>{$$('#filtres select').forEach(s=>s.selectedIndex=0);$('#q').value='';rendu()};
+$('#plus').onclick=()=>fiche();
+const der=()=>{let d;try{d=localStorage.dernier}catch{}$('#der').textContent=d?'Dernier export : '+new Date(+d).toLocaleDateString('fr-FR',{dateStyle:'long'}):'Aucun export pour le moment.'};
+$('#bSauv').onclick=()=>{der();$('#dS').showModal()};$('#fS2').onclick=()=>$('#dS').close();
+$('#exp').onclick=async()=>{const nom='parfums-'+auj()+'.json',f=new File([JSON.stringify({app:'mes-parfums',version:1,parfums:P})],nom,{type:'application/json'});
+  let fait=false;if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});fait=true}catch(e){if(e.name==='AbortError')return}}
+  if(!fait){const a=el('a'),u=URL.createObjectURL(f);a.href=u;a.download=nom;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4)}
+  try{localStorage.dernier=Date.now()}catch{}der()};
+$('#imp').onclick=()=>$('#fi').click();
+$('#fi').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let L;
+  try{const d=JSON.parse(await f.text());if(d.app!=='mes-parfums'||!Array.isArray(d.parfums))throw 0;
+    L=d.parfums.filter(p=>p&&typeof p.id==='string'&&typeof p.nom==='string'&&p.nom).map(p=>{const o={id:p.id,liste:p.liste==='envies'?'envies':'sentis',cree:+p.cree||Date.now(),score:p.score>=1&&p.score<=10?Math.round(p.score):null,prix:typeof p.prix==='number'?p.prix:null,saisons:Array.isArray(p.saisons)?p.saisons.filter(x=>typeof x==='string'):[],photo:/^data:image\//.test(p.photo)?p.photo:''};champs.forEach(c=>o[c]=typeof p[c]==='string'?p[c]:'');return o})}
+  catch{alert("Ce fichier n'est pas une sauvegarde de cette appli.");return}
+  if(confirm('Importer '+L.length+' parfum(s) ?')&&await essaie(()=>ecrit(s=>L.forEach(p=>s.put(p))))){alert('Import terminé.');$('#dS').close()}};
+ouvre().then(async d=>{db=d;P=await lit();rendu()}).catch(()=>{$('#vide').hidden=false;$('#vide').textContent="Le stockage local est indisponible. Ouvre l'appli hors navigation privée."});
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
